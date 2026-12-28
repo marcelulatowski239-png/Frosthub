@@ -1432,7 +1432,7 @@ spilled7.n36 = bit32.rshift(spilled7.n33, 16)
 spilled7.n37 = bit32.band(spilled7.n34, 65535)
 spilled7.n38 = bit32.band(spilled7.n35 * spilled7.n37 + bit32.lshift(bit32.band(spilled7.n35 * bit32.rshift(spilled7.n34, 16) + spilled7.n36 * spilled7.n37, 65535), 16), 4294967295)
 spilled7.n39 = spilled7.n38 % 4294967296 - spilled7.n38 % 4294967296 % 1
-local funhub, v16 = spilled4.fn26(spilled7.v15, 0, 6, 98, 19, "FROSTHUB", 17, bit32.bxor(spilled4.n26, 207586434), spilled4.font2, Color3.new(1, 1, 1))
+local frosthub, v16 = spilled4.fn26(spilled7.v15, 0, 6, 98, 19, "FROSTHUB", 17, bit32.bxor(spilled4.n26, 207586434), spilled4.font2, Color3.new(1, 1, 1))
 
 spilled6.tbl3.barTint = spilled6.fn("UIGradient", {
 	Color = ColorSequence.new(Color3.new(1, 1, 1), spilled6.theme.slate:Lerp(Color3.new(1, 1, 1), 0.35)),
@@ -1443,7 +1443,7 @@ local TextButton2 = spilled6.fn("TextButton", {
 	Position = UDim2.new(0, 0, 0, 24),
 	Size = UDim2.new(0, 98, 0, 14),
 	BackgroundTransparency = 1,
-	Text = "discord.gg/funhub",
+	Text = "discord.gg/frosthub",
 	TextSize = 13,
 	FontFace = spilled4.font3,
 	TextColor3 = spilled6.theme.mute,
@@ -1464,7 +1464,7 @@ end)
 
 TextButton2.MouseButton1Click:Connect(function()
 	if pcall(function()
-		setclipboard("https://" .. "discord.gg/funhub")
+		setclipboard("https://" .. "discord.gg/frosthub")
 	end) then
 		n40 += 1
 		local n = n40
@@ -1474,7 +1474,7 @@ TextButton2.MouseButton1Click:Connect(function()
 			if n40 ~= n then
 				return
 			end
-			TextButton2.Text = "discord.gg/funhub"
+			TextButton2.Text = "discord.gg/frosthub"
 		end)
 
 		return
@@ -1483,15 +1483,15 @@ end)
 
 spilled7.n41 = bit32.bxor(spilled4.n26, 262129688)
 spilled.fn29_5(spilled7.n41)
-spilled7.v17 = spilled.fn28_4(bit32.bxor(funhub, 17238450), 30)
+spilled7.v17 = spilled.fn28_4(bit32.bxor(frosthub, 17238450), 30)
 local num, label = spilled4.fn26(spilled7.v17, 0, 7, 30, 18, "0", 16, bit32.bxor(spilled7.n39, 635724466), spilled4.font, spilled6.theme.white, Enum.TextXAlignment.Center)
 spilled4.fn26(spilled7.v17, 0, 25, 30, 12, "FPS", 10, spilled3.n27 - 753317227, spilled4.font3, spilled6.theme.mute, Enum.TextXAlignment.Center)
 spilled7.n42 = bit32.bxor(spilled7.n39, 639905320)
 spilled.fn29_5(spilled7.n42)
 spilled7.v18 = spilled.fn28_4(bit32.bxor(num, 17238450), 56)
-local v19, label2 = spilled4.fn26(spilled7.v18, 0, 7, 34, 18, "0", 16, bit32.bxor(funhub, 300940827), spilled4.font, spilled6.theme.white, Enum.TextXAlignment.Center)
+local v19, label2 = spilled4.fn26(spilled7.v18, 0, 7, 34, 18, "0", 16, bit32.bxor(frosthub, 300940827), spilled4.font, spilled6.theme.white, Enum.TextXAlignment.Center)
 spilled7.n43 = bit32.band(spilled7.n39, 4294967295)
-spilled7.n44 = bit32.band(funhub, 4294967295)
+spilled7.n44 = bit32.band(frosthub, 4294967295)
 spilled7.n45 = bit32.band(spilled7.n43, 65535)
 spilled7.n46 = bit32.rshift(spilled7.n43, 16)
 spilled7.n47 = bit32.band(spilled7.n44, 65535)
