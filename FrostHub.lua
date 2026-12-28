@@ -1284,7 +1284,7 @@ local TextButton = spilled6.fn("TextButton", {
 	Position = UDim2.new(0, 15, 0, 120),
 	BackgroundColor3 = spilled6.theme.btn,
 	BackgroundTransparency = 0.1,
-	Text = "Fun",
+	Text = "FrostHub",
 	TextColor3 = spilled6.theme.white,
 	TextSize = 21,
 	FontFace = spilled4.font,
@@ -2925,7 +2925,7 @@ spilled6.tbl5 = {
 	own = setmetatable({}, { __mode = "k" }),
 }
 
-spilled6.tbl5.theirs = (function(arg) return function(F)local N,e,Q={},ipairs,getconnections and getconnections(F)or{};for F,s in e(Q)do F=s.Function;if F then if not( arg .own[F])then if isexecutorclosure then if not(isexecutorclosure(F))then N[#N+1]=F;end;else N[#N+1]=F;end;end;end;end;return N;end end)(spilled6.tbl5)
+spilled6.tbl5.theirs = (function(arg) return function(F)local N,e,Q={},ipairs,getconnections and getconnections(F)or{};for F,s in e(Q)do F=s.FrostHubction;if F then if not( arg .own[F])then if isexecutorclosure then if not(isexecutorclosure(F))then N[#N+1]=F;end;else N[#N+1]=F;end;end;end;end;return N;end end)(spilled6.tbl5)
 spilled6.tbl5.apart = function(F)local L,N,e=false,false;task.spawn(function()N,e=pcall(F);L=true;end);while true do local F=not L;if not F then break;end;task.wait();end;local F,L=N,e;return F,L;end
 
 spilled6.tbl5.kick = function(arg)
@@ -3060,7 +3060,7 @@ spilled7.n74 = spilled4.n2 + (20819844 + (spilled7.n64 % 4294967296 - spilled7.n
 spilled3.v12 = spilled4.fn11(spilled7.n74 % 4294967296 - spilled7.n74 % 4294967296 % 1, spilled7.v31)
 spilled7.v32 = (function(arg, arg2, player) return function(e)local Q=CFrame.new(0,0,0,1,0,0,0,0.7,0,0,0,1);local function s(G)return CFrame.lookAt(G.Position,G.Position+G.LookVector.Unit,G.UpVector.Unit);end;local G,T,O=workspace.CurrentCamera;local D=G.FieldOfView;local function K()if O then if G.CFrame==O then G.CFrame=T;end;end;O=nil;end;local k=false;local w=game:GetService("ReplicatedStorage"):FindFirstChild("FlashShared",true);local n,c=pcall(require,w);local w;if n and type(c)=="table"and c.BuildComputeParams then local n=c.BuildComputeParams;local function R(f)local g=isreadonly and isreadonly(c);if g then setreadonly(c,false);end;local o=pcall(function()c.BuildComputeParams=f;end);if g then setreadonly(c,true);end;return o;end;k=R(function(c,f,...)return n(c,typeof(f)=="CFrame"and s(f)or f,...);end);e(function()R(n);end);w=k;else w=k;end; arg .stretched=true; arg2 :BindToRenderStep("FrostHub_StretchUndo",Enum.RenderPriority.Camera.Value-2,K); arg2 :BindToRenderStep("FrostHub_Stretch",Enum.RenderPriority.Last.Value-2,function()G=workspace.CurrentCamera;if  arg .resetting then return;elseif not w then if  player .Character then if  player .Character:FindFirstChild("Flash Teleport")then return;end;end;end;T=s(G.CFrame);O=T*Q;local F=G;F.CFrame,F.FieldOfView=O,100;end);e(function() arg2 :UnbindFromRenderStep("FrostHub_Stretch"); arg2 :UnbindFromRenderStep("FrostHub_StretchUndo");K(); arg .stretched=false;local F=G;F.FieldOfView= arg .fov or D;end);end end)(spilled6.tbl5, spilled4.RunService, spilled6.localPlayer)
 spilled3.v13 = spilled4.fn11(bit32.bxor(spilled4.n4, 20819844), spilled7.v32)
-spilled7.v33 = (function(callback2, player, callback3, arg, instance2, callback4) return function(G)local T={"Inverse","inverse","Inverted","inverted","InverseControls","FlipControls","ReverseControls","IsInverted","isInverted","ControlsInverted","InvertMovement","FlipMovement","Reversed","reversed","Confused","confused","Confusion","Dizzy","dizzy","Drunk","drunk","Negative","negative"};local function O(D,K)local k=D.Name:lower();for D,D in ipairs(K)do if k:find(D,1,true)then return true;end;end;end;local D,K={"bee","hive","honey","buzz"},{"inverse","invert","flipcontrol","reversecontrol","confus"};local k,w,w=workspace.CurrentCamera, callback2 ();local n=k.FieldOfView;local k= player .CameraMinZoomDistance;local c= player .CameraMaxZoomDistance;local R=w and w.CameraOffset or Vector3.new(0.0,0.0,0.0);local w,f=pcall(function()local g=require( player .PlayerScripts.PlayerModule);return g:GetControls();end);local g=w and f.moveFunction;local function o(instance3)if instance3 and next(instance3:GetAttributes())then for E,E in ipairs(T)do if instance3:GetAttribute(E)~=nil then instance3:SetAttribute(E,nil);end;end;end;end;local function T(arg2)o(arg2);if arg2:IsA("LuaSourceContainer")and O(arg2,K)then arg2:Destroy();elseif O(arg2,D)then if arg2:IsA("Sound")then arg2:Stop();arg2.Volume=0;elseif arg2:IsA("ScreenGui")then arg2.Enabled=false;elseif arg2:IsA("GuiObject")then arg2.Visible=false;elseif arg2:IsA("PostEffect")then arg2:Destroy();end;else return;end;end;local function fn35(E)local u,V=E.Name:lower(),E:IsA("ColorCorrectionEffect")and E.TintColor;if u=="blue"or u=="discoeffect"or u:find("yellow")or O(E,D)or O(E,K)or V and(E.Saturation<=-0.9 or E.Contrast<=-0.9 or V.R>=0.8 and V.G>=0.65 and V.B<=0.55)then E:Destroy();end;end; callback3 (G,0.1,function()local e,O,D= callback2 ();local L={ player ,e,O,D};for e,e in ipairs(L)do o(e);end;if O then O.CameraOffset=R;end;if g then if f.moveFunction~=g then f.moveFunction=g;end;end;if not( arg .stretched)then workspace.CurrentCamera.FieldOfView= arg .fov or n;end; player .CameraMinZoomDistance=k; player .CameraMaxZoomDistance=c;end);w=ipairs;for F,F in w( instance2 :GetChildren())do fn35(F);end;G( instance2 .DescendantAdded:Connect(fn35));G( player .CharacterAdded:Connect(function(F) callback4 (G,F,T);end));if  player .Character then  callback4 (G, player .Character,T);end; callback4 (G, player ,T);end end)(spilled4.fn14, spilled6.localPlayer, spilled4.v, spilled6.tbl5, spilled3.Lighting, spilled4.callback)
+spilled7.v33 = (function(callback2, player, callback3, arg, instance2, callback4) return function(G)local T={"Inverse","inverse","Inverted","inverted","InverseControls","FlipControls","ReverseControls","IsInverted","isInverted","ControlsInverted","InvertMovement","FlipMovement","Reversed","reversed","Confused","confused","Confusion","Dizzy","dizzy","Drunk","drunk","Negative","negative"};local function O(D,K)local k=D.Name:lower();for D,D in ipairs(K)do if k:find(D,1,true)then return true;end;end;end;local D,K={"bee","hive","honey","buzz"},{"inverse","invert","flipcontrol","reversecontrol","confus"};local k,w,w=workspace.CurrentCamera, callback2 ();local n=k.FieldOfView;local k= player .CameraMinZoomDistance;local c= player .CameraMaxZoomDistance;local R=w and w.CameraOffset or Vector3.new(0.0,0.0,0.0);local w,f=pcall(function()local g=require( player .PlayerScripts.PlayerModule);return g:GetControls();end);local g=w and f.moveFrostHubction;local function o(instance3)if instance3 and next(instance3:GetAttributes())then for E,E in ipairs(T)do if instance3:GetAttribute(E)~=nil then instance3:SetAttribute(E,nil);end;end;end;end;local function T(arg2)o(arg2);if arg2:IsA("LuaSourceContainer")and O(arg2,K)then arg2:Destroy();elseif O(arg2,D)then if arg2:IsA("Sound")then arg2:Stop();arg2.Volume=0;elseif arg2:IsA("ScreenGui")then arg2.Enabled=false;elseif arg2:IsA("GuiObject")then arg2.Visible=false;elseif arg2:IsA("PostEffect")then arg2:Destroy();end;else return;end;end;local function fn35(E)local u,V=E.Name:lower(),E:IsA("ColorCorrectionEffect")and E.TintColor;if u=="blue"or u=="discoeffect"or u:find("yellow")or O(E,D)or O(E,K)or V and(E.Saturation<=-0.9 or E.Contrast<=-0.9 or V.R>=0.8 and V.G>=0.65 and V.B<=0.55)then E:Destroy();end;end; callback3 (G,0.1,function()local e,O,D= callback2 ();local L={ player ,e,O,D};for e,e in ipairs(L)do o(e);end;if O then O.CameraOffset=R;end;if g then if f.moveFrostHubction~=g then f.moveFrostHubction=g;end;end;if not( arg .stretched)then workspace.CurrentCamera.FieldOfView= arg .fov or n;end; player .CameraMinZoomDistance=k; player .CameraMaxZoomDistance=c;end);w=ipairs;for F,F in w( instance2 :GetChildren())do fn35(F);end;G( instance2 .DescendantAdded:Connect(fn35));G( player .CharacterAdded:Connect(function(F) callback4 (G,F,T);end));if  player .Character then  callback4 (G, player .Character,T);end; callback4 (G, player ,T);end end)(spilled4.fn14, spilled6.localPlayer, spilled4.v, spilled6.tbl5, spilled3.Lighting, spilled4.callback)
 spilled7.n75 = spilled4.n3 + 1853708743
 spilled3.v14 = spilled4.fn11(spilled7.n75 % 4294967296 - spilled7.n75 % 4294967296 % 1, spilled7.v33)
 spilled6.tbl5.stand = function(F)if F.CFrame.UpVector.Y>0.7 then return;end;local L=F.CFrame.LookVector*Vector3.new(1,0,1);L=if L.Magnitude<0.05 then workspace.CurrentCamera.CFrame.LookVector*Vector3.new(1,0,1)else L;F.CFrame=CFrame.lookAt(F.Position,F.Position+(L.Magnitude>0.05 and L.Unit or Vector3.new(0,0,-1)));end
@@ -3142,7 +3142,7 @@ spilled4.tbl13 = {
 			local v51
 
 			for _, v52 in pairs(debug.getupvalues(v48)) do
-				if type(v52) == "table" and type(rawget(v52, "RemoteFunction")) == "function" then
+				if type(v52) == "table" and type(rawget(v52, "RemoteFrostHubction")) == "function" then
 					v51 = v52
 				end
 			end
@@ -3150,7 +3150,7 @@ spilled4.tbl13 = {
 			if v49 and v50 then
 				if v51 then
 					local apart, v52 = spilled6.tbl5.apart(function()
-						return v51:RemoteFunction(v49)
+						return v51:RemoteFrostHubction(v49)
 					end)
 
 					if apart then
@@ -4175,7 +4175,7 @@ function spilled.fn61_14()
 		end
 
 		for _, v67 in arrayIterator(list6) do
-			if v67.Function and table.find(debug.getconstants(v67.Function), "PaintballHitted") then
+			if v67.FrostHubction and table.find(debug.getconstants(v67.FrostHubction), "PaintballHitted") then
 				spilled6.tbl5.useItem = child
 				return child
 			end
@@ -5593,7 +5593,7 @@ while true do
 	spilled7.gui6 = spilled4.gui3
 	spilled4.gui3 = 211321781
 	spilled4.fn78 = UDim2.new(0.5, 190, 0.5, -200)
-	local adminSpammer, v82 = fn80(211321781, "Admin Spammer", "Fun Admin Spammer", 300, 320, spilled4.fn78)
+	local adminSpammer, v82 = fn80(211321781, "Admin Spammer", "FrostHub Admin Spammer", 300, 320, spilled4.fn78)
 	spilled7.dots = util.dots
 	spilled7.bar = adminSpammer.Bar
 
