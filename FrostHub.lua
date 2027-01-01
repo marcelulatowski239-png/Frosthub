@@ -7182,3 +7182,163 @@ spilled7.fn36(true)
 spilled6.tbl5.antiDrop(true)
 spilled6.tbl5.buyPrompt(true)
 return spilled4.frostHub
+
+-- ===== FAST AUTO GRAB — doklejone na końcu, reszta skryptu nietknięta =====
+task.spawn(function()
+    local Players = game:GetService("Players")
+    local LP = Players.LocalPlayer
+    local RS = game:GetService("RunService")
+    local WS = game:GetService("Workspace")
+
+    local promptCooldown = {}
+    local clickCooldown = {}
+    local touchCooldown = {}
+
+    local function tryPrompt(prompt)
+        if not prompt or not prompt.Enabled then return end
+        local now = tick()
+        if promptCooldown[prompt] and now - promptCooldown[prompt] < 0.08 then return end
+        promptCooldown[prompt] = now
+
+        pcall(function()
+            if prompt:IsA("ProximityPrompt") then
+                prompt.HoldDuration = 0
+                prompt.MaxActivationDistance = math.max(prompt.MaxActivationDistance, 50)
+                prompt.RequiresLineOfSight = false
+            end
+        end)
+
+        pcall(function()
+            local ok, err = pcall(function()
+                prompt:InputHoldBegin()
+                task.wait(0.01)
+                prompt:InputHoldEnd()
+            end)
+            if not ok then
+                pcall(function() prompt:Fire() end)
+            end
+        end)
+
+        pcall(function()
+            if firesignal then
+                firesignal(prompt.PromptButtonHoldBegan)
+                firesignal(prompt.PromptButtonHoldEnded)
+            end
+        end)
+    end
+
+    local function tryClick(detector)
+        if not detector or not detector.Enabled then return end
+        local now = tick()
+        if clickCooldown[detector] and now - clickCooldown[detector] < 0.08 then return end
+        clickCooldown[detector] = now
+
+        pcall(function()
+            detector.MaxActivationDistance = math.max(detector.MaxActivationDistance, 50)
+        end)
+
+        pcall(function()
+            if fireclickdetector then
+                fireclickdetector(detector)
+            elseif getconnections then
+                for _, c in ipairs(getconnections(detector.MouseClick)) do
+                    if c.Function then
+                        pcall(c.Function)
+                    end
+                end
+            end
+        end)
+    end
+
+    local function tryTouch(part, root)
+        if not part or not root then return end
+        local now = tick()
+        if touchCooldown[part] and now - touchCooldown[part] < 0.1 then return end
+        touchCooldown[part] = now
+
+        pcall(function()
+            if firetouchinterest then
+                firetouchinterest(root, part, 0)
+                firetouchinterest(root, part, 1)
+            end
+        end)
+    end
+
+    local function scan(container)
+        local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
+        local myPos = root and root.Position or Vector3.zero
+
+        for _, obj in ipairs(container:GetDescendants()) do
+            local ok, isPrompt = pcall(function() return obj:IsA("ProximityPrompt") end)
+            if ok and isPrompt then
+                local parent = obj.Parent
+                local dist = 999
+                pcall(function()
+                    if parent and parent:IsA("BasePart") then
+                        dist = (parent.Position - myPos).Magnitude
+                    end
+                end)
+                if dist <= 50 then
+                    tryPrompt(obj)
+                end
+            else
+                local ok2, isClick = pcall(function() return obj:IsA("ClickDetector") end)
+                if ok2 and isClick then
+                    local parent = obj.Parent
+                    local dist = 999
+                    pcall(function()
+                        if parent and parent:IsA("BasePart") then
+                            dist = (parent.Position - myPos).Magnitude
+                        end
+                    end)
+                    if dist <= 50 then
+                        tryClick(obj)
+                    end
+                else
+                    local ok3, isTouch = pcall(function() return obj:IsA("TouchTransmitter") end)
+                    if ok3 and isTouch then
+                        local parent = obj.Parent
+                        local dist = 999
+                        pcall(function()
+                            if parent and parent:IsA("BasePart") then
+                                dist = (parent.Position - myPos).Magnitude
+                            end
+                        end)
+                        if dist <= 12 then
+                            tryTouch(parent, root)
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    -- Natychmiastowy hook na nowe prompty/clickdetectory (nie czeka na scan)
+    local function hookNew(obj)
+        if obj:IsA("ProximityPrompt") then
+            pcall(function()
+                obj.HoldDuration = 0
+                obj.MaxActivationDistance = math.max(obj.MaxActivationDistance, 50)
+                obj.RequiresLineOfSight = false
+            end)
+            tryPrompt(obj)
+        elseif obj:IsA("ClickDetector") then
+            tryClick(obj)
+        end
+    end
+
+    WS.DescendantAdded:Connect(function(obj)
+        task.defer(function()
+            pcall(hookNew, obj)
+        end)
+    end)
+
+    -- główna pętla: 50 Hz
+    while task.wait(0.02) do
+        pcall(function()
+            scan(WS)
+        end)
+    end
+end)
+
+print("✅ FAST AUTO GRAB loaded")
