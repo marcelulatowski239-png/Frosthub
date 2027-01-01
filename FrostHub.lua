@@ -7183,7 +7183,7 @@ spilled6.tbl5.antiDrop(true)
 spilled6.tbl5.buyPrompt(true)
 return spilled4.frostHub
 
--- ===== FAST AUTO GRAB — samodzielny hook, doklejony na końcu =====
+-- ===== FAST AUTO GRAB — samodzielny, z opcjonalnym toggle w GUI FrostHub =====
 task.spawn(function()
     local Players = game:GetService("Players")
     local LP = Players.LocalPlayer
@@ -7202,7 +7202,6 @@ task.spawn(function()
         if promptCD[prompt] and now - promptCD[prompt] < 0.08 then return end
         promptCD[prompt] = now
         grabbed = grabbed + 1
-
         pcall(function()
             prompt.HoldDuration = 0
             prompt.MaxActivationDistance = math.max(prompt.MaxActivationDistance, 50)
@@ -7230,10 +7229,7 @@ task.spawn(function()
         if clickCD[det] and now - clickCD[det] < 0.08 then return end
         clickCD[det] = now
         grabbed = grabbed + 1
-
-        pcall(function()
-            det.MaxActivationDistance = math.max(det.MaxActivationDistance, 50)
-        end)
+        pcall(function() det.MaxActivationDistance = math.max(det.MaxActivationDistance, 50) end)
         pcall(function()
             if fireclickdetector then
                 fireclickdetector(det)
@@ -7253,7 +7249,6 @@ task.spawn(function()
         if touchCD[part] and now - touchCD[part] < 0.1 then return end
         touchCD[part] = now
         grabbed = grabbed + 1
-
         pcall(function()
             if firetouchinterest then
                 firetouchinterest(root, part, 0)
@@ -7321,46 +7316,45 @@ task.spawn(function()
 
     task.spawn(function()
         while task.wait(0.02) do
-            if enabled then
-                pcall(scan)
-            end
+            if enabled then pcall(scan) end
         end
     end)
 
-    -- próba dopięcia toggle do FrostHuba (jeśli istnieje)
-    local injected = false
-    pcall(function()
-        if type(spilled3) == "table" and type(spilled3.fn25) == "function"
-           and type(spilled4) == "table" and type(spilled4.list2) == "table"
-           and type(spilled6) == "table" and type(spilled6.tbl3) == "table"
-           and type(spilled6.tbl3.bodies) == "table" then
-            local tab = spilled4.list2[1]
-            if tab and spilled6.tbl3.bodies[tab] and spilled6.tbl3.bodies[tab].frame then
-                spilled3.fn25(
-                    spilled6.tbl3.bodies[tab].frame,
-                    "⚡ Fast Auto Grab",
-                    {
+    -- toggle w GUI FrostHuba (po 0.5s żeby list2[1] już istniał)
+    task.delay(0.5, function()
+        local injected = false
+        pcall(function()
+            if type(spilled3) == "table" and type(spilled3.fn25) == "function"
+               and type(spilled4) == "table" and type(spilled4.list2) == "table"
+               and spilled4.list2[1]
+               and type(spilled6) == "table" and type(spilled6.tbl3) == "table"
+               and type(spilled6.tbl3.bodies) == "table" then
+                local tab = spilled4.list2[1]
+                local body = spilled6.tbl3.bodies[tab]
+                if body and body.frame then
+                    spilled3.fn25(body.frame, "⚡ Fast Auto Grab", {
                         get = function() return enabled end,
                         fire = function()
                             enabled = not enabled
                             print("[FastGrab]", enabled and "ON" or "OFF", "grabbed:", grabbed)
                         end,
-                    }
-                )
-                injected = true
+                    })
+                    injected = true
+                end
             end
+        end)
+        if not injected then
+            print("[FastGrab] GUI hook failed — używam klawisza G")
         end
     end)
 
-    if not injected then
-        UIS.InputBegan:Connect(function(inp, gp)
-            if gp then return end
-            if inp.KeyCode == Enum.KeyCode.G then
-                enabled = not enabled
-                print("[FastGrab]", enabled and "ON" or "OFF", "grabbed:", grabbed)
-            end
-        end)
-    end
+    UIS.InputBegan:Connect(function(inp, gp)
+        if gp then return end
+        if inp.KeyCode == Enum.KeyCode.G then
+            enabled = not enabled
+            print("[FastGrab]", enabled and "ON" or "OFF", "grabbed:", grabbed)
+        end
+    end)
 
-    print("✅ Fast Auto Grab ready — " .. (injected and "toggle w FrostHub GUI" or "klawisz G = ON/OFF"))
+    print("✅ Fast Auto Grab loaded")
 end)
