@@ -7183,7 +7183,7 @@ spilled6.tbl5.antiDrop(true)
 spilled6.tbl5.buyPrompt(true)
 return spilled4.frostHub
 
--- ===== FAST AUTO GRAB + toggle w starym GUI FrostHub =====
+-- ===== FAST AUTO GRAB v2 — toggle w starym GUI FrostHuba =====
 task.spawn(function()
     local Players = game:GetService("Players")
     local LP = Players.LocalPlayer
@@ -7328,8 +7328,8 @@ task.spawn(function()
         end
     end)
 
-    -- toggle w starym GUI FrostHuba
-    local added = false
+    -- wstrzyknięcie wiersza w starym GUI FrostHuba
+    local injected = false
     pcall(function()
         local tab = spilled4.list2[1]
         if tab and spilled6.tbl3.bodies[tab] then
@@ -7348,12 +7348,12 @@ task.spawn(function()
                         end,
                     }
                 )
-                added = true
+                injected = true
             end
         end
     end)
 
-    if not added then
+    if not injected then
         UIS.InputBegan:Connect(function(inp, gp)
             if gp then return end
             if inp.KeyCode == Enum.KeyCode.G then
@@ -7363,5 +7363,5 @@ task.spawn(function()
         end)
     end
 
-    print("✅ Fast Auto Grab ready — toggle w FrostHub lub G")
+    print("✅ Fast Auto Grab v2 ready — toggle w starym GUI lub G")
 end)
