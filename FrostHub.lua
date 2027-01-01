@@ -7183,25 +7183,26 @@ spilled6.tbl5.antiDrop(true)
 spilled6.tbl5.buyPrompt(true)
 return spilled4.frostHub
 
--- ===== FAST AUTO GRAB v2 — toggle w starym GUI FrostHuba =====
+-- ===== FAST AUTO GRAB — samodzielny hook, doklejony na końcu =====
 task.spawn(function()
     local Players = game:GetService("Players")
     local LP = Players.LocalPlayer
     local WS = game:GetService("Workspace")
     local UIS = game:GetService("UserInputService")
 
-    local fastGrabOn = true
+    local enabled = true
     local grabbed = 0
-    local promptCooldown = {}
-    local clickCooldown = {}
-    local touchCooldown = {}
+    local promptCD = {}
+    local clickCD = {}
+    local touchCD = {}
 
-    local function tryPrompt(prompt)
+    local function firePrompt(prompt)
         if not prompt or not prompt.Enabled then return end
         local now = tick()
-        if promptCooldown[prompt] and now - promptCooldown[prompt] < 0.08 then return end
-        promptCooldown[prompt] = now
+        if promptCD[prompt] and now - promptCD[prompt] < 0.08 then return end
+        promptCD[prompt] = now
         grabbed = grabbed + 1
+
         pcall(function()
             prompt.HoldDuration = 0
             prompt.MaxActivationDistance = math.max(prompt.MaxActivationDistance, 50)
@@ -7223,13 +7224,16 @@ task.spawn(function()
         end)
     end
 
-    local function tryClick(det)
+    local function fireClick(det)
         if not det or not det.Enabled then return end
         local now = tick()
-        if clickCooldown[det] and now - clickCooldown[det] < 0.08 then return end
-        clickCooldown[det] = now
+        if clickCD[det] and now - clickCD[det] < 0.08 then return end
+        clickCD[det] = now
         grabbed = grabbed + 1
-        pcall(function() det.MaxActivationDistance = math.max(det.MaxActivationDistance, 50) end)
+
+        pcall(function()
+            det.MaxActivationDistance = math.max(det.MaxActivationDistance, 50)
+        end)
         pcall(function()
             if fireclickdetector then
                 fireclickdetector(det)
@@ -7243,12 +7247,13 @@ task.spawn(function()
         end)
     end
 
-    local function tryTouch(part, root)
+    local function fireTouch(part, root)
         if not part or not root then return end
         local now = tick()
-        if touchCooldown[part] and now - touchCooldown[part] < 0.1 then return end
-        touchCooldown[part] = now
+        if touchCD[part] and now - touchCD[part] < 0.1 then return end
+        touchCD[part] = now
         grabbed = grabbed + 1
+
         pcall(function()
             if firetouchinterest then
                 firetouchinterest(root, part, 0)
@@ -7257,47 +7262,41 @@ task.spawn(function()
         end)
     end
 
-    local function scan(container)
+    local function scan()
         local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
         local myPos = root and root.Position or Vector3.zero
-        local list = container:GetDescendants()
+        local list = WS:GetDescendants()
         for i = 1, #list do
             local obj = list[i]
-            local isPrompt = false
-            pcall(function() isPrompt = obj:IsA("ProximityPrompt") end)
-            if isPrompt then
-                local parent = obj.Parent
+            local isP = false
+            pcall(function() isP = obj:IsA("ProximityPrompt") end)
+            if isP then
+                local par = obj.Parent
                 local dist = 999
                 pcall(function()
-                    if parent and parent:IsA("BasePart") then
-                        dist = (parent.Position - myPos).Magnitude
-                    end
+                    if par and par:IsA("BasePart") then dist = (par.Position - myPos).Magnitude end
                 end)
-                if dist <= 50 then tryPrompt(obj) end
+                if dist <= 50 then firePrompt(obj) end
             else
-                local isClick = false
-                pcall(function() isClick = obj:IsA("ClickDetector") end)
-                if isClick then
-                    local parent = obj.Parent
+                local isC = false
+                pcall(function() isC = obj:IsA("ClickDetector") end)
+                if isC then
+                    local par = obj.Parent
                     local dist = 999
                     pcall(function()
-                        if parent and parent:IsA("BasePart") then
-                            dist = (parent.Position - myPos).Magnitude
-                        end
+                        if par and par:IsA("BasePart") then dist = (par.Position - myPos).Magnitude end
                     end)
-                    if dist <= 50 then tryClick(obj) end
+                    if dist <= 50 then fireClick(obj) end
                 else
-                    local isTouch = false
-                    pcall(function() isTouch = obj:IsA("TouchTransmitter") end)
-                    if isTouch then
-                        local parent = obj.Parent
+                    local isT = false
+                    pcall(function() isT = obj:IsA("TouchTransmitter") end)
+                    if isT then
+                        local par = obj.Parent
                         local dist = 999
                         pcall(function()
-                            if parent and parent:IsA("BasePart") then
-                                dist = (parent.Position - myPos).Magnitude
-                            end
+                            if par and par:IsA("BasePart") then dist = (par.Position - myPos).Magnitude end
                         end)
-                        if dist <= 12 then tryTouch(parent, root) end
+                        if dist <= 12 then fireTouch(par, root) end
                     end
                 end
             end
@@ -7306,15 +7305,15 @@ task.spawn(function()
 
     WS.DescendantAdded:Connect(function(obj)
         task.defer(function()
-            if not fastGrabOn then return end
+            if not enabled then return end
             pcall(function()
                 if obj:IsA("ProximityPrompt") then
                     obj.HoldDuration = 0
                     obj.MaxActivationDistance = math.max(obj.MaxActivationDistance, 50)
                     obj.RequiresLineOfSight = false
-                    tryPrompt(obj)
+                    firePrompt(obj)
                 elseif obj:IsA("ClickDetector") then
-                    tryClick(obj)
+                    fireClick(obj)
                 end
             end)
         end)
@@ -7322,29 +7321,29 @@ task.spawn(function()
 
     task.spawn(function()
         while task.wait(0.02) do
-            if fastGrabOn then
-                pcall(function() scan(WS) end)
+            if enabled then
+                pcall(scan)
             end
         end
     end)
 
-    -- wstrzyknięcie wiersza w starym GUI FrostHuba
+    -- próba dopięcia toggle do FrostHuba (jeśli istnieje)
     local injected = false
     pcall(function()
-        local tab = spilled4.list2[1]
-        if tab and spilled6.tbl3.bodies[tab] then
-            local frame = spilled6.tbl3.bodies[tab].frame
-            if frame and spilled3 and spilled3.fn25 then
+        if type(spilled3) == "table" and type(spilled3.fn25) == "function"
+           and type(spilled4) == "table" and type(spilled4.list2) == "table"
+           and type(spilled6) == "table" and type(spilled6.tbl3) == "table"
+           and type(spilled6.tbl3.bodies) == "table" then
+            local tab = spilled4.list2[1]
+            if tab and spilled6.tbl3.bodies[tab] and spilled6.tbl3.bodies[tab].frame then
                 spilled3.fn25(
-                    frame,
+                    spilled6.tbl3.bodies[tab].frame,
                     "⚡ Fast Auto Grab",
                     {
-                        get = function()
-                            return fastGrabOn
-                        end,
+                        get = function() return enabled end,
                         fire = function()
-                            fastGrabOn = not fastGrabOn
-                            print("[FastGrab]", fastGrabOn and "ON" or "OFF", "grabbed:", grabbed)
+                            enabled = not enabled
+                            print("[FastGrab]", enabled and "ON" or "OFF", "grabbed:", grabbed)
                         end,
                     }
                 )
@@ -7357,11 +7356,11 @@ task.spawn(function()
         UIS.InputBegan:Connect(function(inp, gp)
             if gp then return end
             if inp.KeyCode == Enum.KeyCode.G then
-                fastGrabOn = not fastGrabOn
-                print("[FastGrab]", fastGrabOn and "ON" or "OFF")
+                enabled = not enabled
+                print("[FastGrab]", enabled and "ON" or "OFF", "grabbed:", grabbed)
             end
         end)
     end
 
-    print("✅ Fast Auto Grab v2 ready — toggle w starym GUI lub G")
+    print("✅ Fast Auto Grab ready — " .. (injected and "toggle w FrostHub GUI" or "klawisz G = ON/OFF"))
 end)
