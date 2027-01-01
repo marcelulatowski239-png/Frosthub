@@ -9,8 +9,8 @@ else
 	spilled4.genv = {}
 end
 
-if spilled4.genv.FrostHub and spilled4.genv.FrostHub.Unload then
-	pcall(spilled4.genv.FrostHub.Unload)
+if spilled4.genv.FunHub and spilled4.genv.FunHub.Unload then
+	pcall(spilled4.genv.FunHub.Unload)
 end
 
 spilled4.instance = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
@@ -30,7 +30,7 @@ local tbl7 = {}
 local flag = false
 
 pcall(function()
-	local data = isfile("FrostHub_Settings.json") and HttpService:JSONDecode(readfile("FrostHub_Settings.json"))
+	local data = isfile("FunHub_Settings.json") and HttpService:JSONDecode(readfile("FunHub_Settings.json"))
 	if type(data) ~= "table" then
 		return
 	end
@@ -39,7 +39,7 @@ end)
 
 spilled6.tbl2.save = function()
 	pcall(function()
-		writefile("FrostHub_Settings.json", HttpService:JSONEncode(tbl7))
+		writefile("FunHub_Settings.json", HttpService:JSONEncode(tbl7))
 	end)
 end
 
@@ -75,7 +75,7 @@ spilled6.tbl.stop = function()
 			pcall(cleanup)
 		end
 
-		spilled4.genv.FrostHub = nil
+		spilled4.genv.FunHub = nil
 		return
 	end
 end
@@ -207,8 +207,8 @@ local ok, logoId = pcall(function()
 		end
 	end
 
-	writefile("FrostHub_logo.jpg", table.concat(list))
-	return getcustomasset("FrostHub_logo.jpg")
+	writefile("FunHub_logo.jpg", table.concat(list))
+	return getcustomasset("FunHub_logo.jpg")
 end)
 
 if ok then
@@ -329,7 +329,7 @@ spilled4.fn5 = function()
 	return spilled6.tbl3.order
 end
 
-for _, v15 in ipairs({ "FrostHub", "FrostHub_Banner", "FrostHub_Toasts", "FrostHub_Intro", "FrostHub_Snow", "FrostHub_Flakes" }) do
+for _, v15 in ipairs({ "FunHub", "FunHub_Banner", "FunHub_Toasts", "FunHub_Intro", "FunHub_Snow", "FunHub_Flakes" }) do
 	spilled7.instance2 = spilled4.instance:FindFirstChild(v15)
 
 	if spilled7.instance2 then
@@ -396,7 +396,7 @@ end
 local tbl8 = {}
 
 function spilled.fn21_2(arg)
-	local text = spilled6.tbl2.get("frosthub:key:" .. arg, "")
+	local text = spilled6.tbl2.get("funhub:key:" .. arg, "")
 	if type(text) == "string" and text ~= "" then
 		return text
 	end
@@ -454,7 +454,7 @@ spilled4.fn8 = function(gui, arg, arg2, arg3, arg4)
 				return
 			end
 			local set = spilled6.tbl2.set
-			local str2 = "frosthub:key:" .. v15
+			local str2 = "funhub:key:" .. v15
 			local name
 
 			if input.KeyCode ~= Enum.KeyCode.Backspace then
@@ -475,7 +475,7 @@ end
 spilled7.n16 = bit32.band(spilled7.n13, spilled4.n8)
 
 spilled4.ScreenGui = spilled6.fn("ScreenGui", {
-	Name = "FrostHub",
+	Name = "FunHub",
 	ResetOnSpawn = false,
 	IgnoreGuiInset = false,
 	DisplayOrder = 1000,
@@ -522,7 +522,7 @@ spilled7.TextLabel = spilled6.fn("TextLabel", {
 	AutomaticSize = Enum.AutomaticSize.X,
 	Position = UDim2.new(0, 14, 0, 0),
 	BackgroundTransparency = 1,
-	Text = "FROSTHUB",
+	Text = "FUNHUB",
 	TextColor3 = Color3.new(1, 1, 1),
 	TextSize = 21,
 	FontFace = spilled4.font2,
@@ -586,7 +586,7 @@ for i, v15 in ipairs({ "×" }) do
 	spilled7.connect2__2(spilled7.mouseButton1Click__2, fn27)
 end
 
-spilled4.fn6(spilled4.Frame2, spilled4.Frame, "frosthub:winpos")
+spilled4.fn6(spilled4.Frame2, spilled4.Frame, "funhub:winpos")
 spilled7.n25 = bit32.bxor(spilled7.n24, spilled7.n23)
 
 local Frame5 = spilled6.fn("Frame", {
@@ -651,7 +651,7 @@ spilled4.fn22 = function(tab)
 	local tab2 = spilled6.tbl3.tab or tab
 	spilled6.tbl3.tab = tab
 	spilled6.tbl3.paintTabs()
-	spilled6.tbl2.set("frosthub:tab", tab)
+	spilled6.tbl2.set("funhub:tab", tab)
 	local udim22 = UDim2.new((tab - 1) / 4, 3, 0, 3)
 	local udim23 = UDim2.new(0.25, -6, 1, -6)
 
@@ -1167,7 +1167,7 @@ spilled6.tbl3.setOpen = function(arg)
 	end
 
 	tbl10.open = open
-	spilled6.tbl2.set("frosthub:winOpen", spilled6.tbl3.open)
+	spilled6.tbl2.set("funhub:winOpen", spilled6.tbl3.open)
 	spilled6.tbl3.motion = (spilled6.tbl3.motion or 0) + 1
 	local motion = spilled6.tbl3.motion
 
@@ -1198,7 +1198,7 @@ end
 spilled3.n15 = bit32.bxor(spilled7.n25, 3382158287)
 
 spilled6.tbl3.toastGui = spilled6.fn("ScreenGui", {
-	Name = "FrostHub_Toasts",
+	Name = "FunHub_Toasts",
 	ResetOnSpawn = false,
 	DisplayOrder = 1003,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
@@ -1231,8 +1231,8 @@ spilled6.tbl3.toastN = 0
 spilled6.tbl3.toast = (function(arg, callback2, arg2, callback3, callback4, arg3) return function(F,O,D) arg .toastN= arg .toastN+1;while true do local K=# arg .toasts;if not(K>=4)then break;end;table.remove( arg .toasts,1):Destroy();end;local K= callback2 ("Frame",{Size=UDim2.new(1,0,0,44),BackgroundTransparency=1,LayoutOrder= arg .toastN}, Frame8 ); arg .toasts[# arg .toasts+1]=K;local e= callback2 ("Frame",{Name="Card",Size=UDim2.fromScale(1,1),Position=UDim2.new(-1,-40,0,0),BackgroundColor3= arg2 .bg,BackgroundTransparency=0.15,BorderSizePixel=0},K); callback3 (e,UDim.new(0,10)); callback4 (e); callback3 ( callback2 ("Frame",{Size=UDim2.fromOffset(8,8),Position=UDim2.new(0,14,0.5,-4),BackgroundColor3=O and  arg2 .slate or  arg2 .accentB,BorderSizePixel=0},e),UDim.new(1,0)); callback2 ("TextLabel",{Size=UDim2.new(1,-44,0,16),Position=UDim2.fromOffset(32,6),BackgroundTransparency=1,Text=F,TextColor3= arg2 .white,TextSize=15,FontFace= arg3 ,TextXAlignment=Enum.TextXAlignment.Left,TextTruncate=Enum.TextTruncate.AtEnd},e); callback2 ("TextLabel",{Size=UDim2.new(1,-44,0,14),Position=UDim2.fromOffset(32,23),BackgroundTransparency=1,Text=D or(O and"Enabled"or"Disabled"),TextColor3=O and  arg2 .slate or  arg2 .mute,TextSize=13,FontFace= arg3 ,TextXAlignment=Enum.TextXAlignment.Left},e);D,O= arg .fade,{};O.Position=UDim2.new(0,0,0,0);D(e,0.25,O);task.delay(2.2,function()if not(K.Parent)then return;end;local F,N= arg .fade,{};N.Position=UDim2.new(-1,-40,0,0);F(e,0.22,N);task.wait(0.24);F=table.find( arg .toasts,K);if F then table.remove( arg .toasts,F);end;K:Destroy();end);end end)(spilled6.tbl3, spilled6.fn, spilled6.theme, spilled6.fn3, spilled4.fn4, spilled4.font)
 
 spilled6.tbl3.intro = function(callback2)
-	spilled6.tbl3.introGui = spilled6.fn("ScreenGui", { Name = "FrostHub_Intro", ResetOnSpawn = false, DisplayOrder = 1004 }, spilled4.instance)
-	spilled6.tbl3.blur = spilled6.fn("BlurEffect", { Name = "FrostHubIntro", Size = 0 }, game:GetService("Lighting"))
+	spilled6.tbl3.introGui = spilled6.fn("ScreenGui", { Name = "FunHub_Intro", ResetOnSpawn = false, DisplayOrder = 1004 }, spilled4.instance)
+	spilled6.tbl3.blur = spilled6.fn("BlurEffect", { Name = "FunHubIntro", Size = 0 }, game:GetService("Lighting"))
 
 	local CanvasGroup = spilled6.fn("CanvasGroup", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -1284,7 +1284,7 @@ local TextButton = spilled6.fn("TextButton", {
 	Position = UDim2.new(0, 15, 0, 120),
 	BackgroundColor3 = spilled6.theme.btn,
 	BackgroundTransparency = 0.1,
-	Text = "FrostHub",
+	Text = "Fun",
 	TextColor3 = spilled6.theme.white,
 	TextSize = 21,
 	FontFace = spilled4.font,
@@ -1296,7 +1296,7 @@ spilled6.fn3(TextButton, UDim.new(0, 18))
 spilled4.fn4(TextButton)
 TextButton.TextSize = 21
 spilled6.tbl3.bounce(TextButton, 1.06)
-spilled4.fn6(TextButton, TextButton, "frosthub:btnpos")
+spilled4.fn6(TextButton, TextButton, "funhub:btnpos")
 
 
 TextButton.MouseButton1Down:Connect(function()
@@ -1321,7 +1321,7 @@ spilled7.center = Enum.VerticalAlignment.Center
 spilled3.left = Enum.TextXAlignment.Left
 
 spilled4.tbl4.gui = spilled6.fn("ScreenGui", {
-	Name = "FrostHub_Banner",
+	Name = "FunHub_Banner",
 	ResetOnSpawn = false,
 	IgnoreGuiInset = false,
 	DisplayOrder = 999,
@@ -1432,7 +1432,7 @@ spilled7.n36 = bit32.rshift(spilled7.n33, 16)
 spilled7.n37 = bit32.band(spilled7.n34, 65535)
 spilled7.n38 = bit32.band(spilled7.n35 * spilled7.n37 + bit32.lshift(bit32.band(spilled7.n35 * bit32.rshift(spilled7.n34, 16) + spilled7.n36 * spilled7.n37, 65535), 16), 4294967295)
 spilled7.n39 = spilled7.n38 % 4294967296 - spilled7.n38 % 4294967296 % 1
-local frosthub, v16 = spilled4.fn26(spilled7.v15, 0, 6, 98, 19, "FROSTHUB", 17, bit32.bxor(spilled4.n26, 207586434), spilled4.font2, Color3.new(1, 1, 1))
+local funhub, v16 = spilled4.fn26(spilled7.v15, 0, 6, 98, 19, "FUNHUB", 17, bit32.bxor(spilled4.n26, 207586434), spilled4.font2, Color3.new(1, 1, 1))
 
 spilled6.tbl3.barTint = spilled6.fn("UIGradient", {
 	Color = ColorSequence.new(Color3.new(1, 1, 1), spilled6.theme.slate:Lerp(Color3.new(1, 1, 1), 0.35)),
@@ -1443,7 +1443,7 @@ local TextButton2 = spilled6.fn("TextButton", {
 	Position = UDim2.new(0, 0, 0, 24),
 	Size = UDim2.new(0, 98, 0, 14),
 	BackgroundTransparency = 1,
-	Text = "discord.gg/frosthub",
+	Text = "discord.gg/funhub",
 	TextSize = 13,
 	FontFace = spilled4.font3,
 	TextColor3 = spilled6.theme.mute,
@@ -1464,7 +1464,7 @@ end)
 
 TextButton2.MouseButton1Click:Connect(function()
 	if pcall(function()
-		setclipboard("https://" .. "discord.gg/frosthub")
+		setclipboard("https://" .. "discord.gg/funhub")
 	end) then
 		n40 += 1
 		local n = n40
@@ -1474,7 +1474,7 @@ TextButton2.MouseButton1Click:Connect(function()
 			if n40 ~= n then
 				return
 			end
-			TextButton2.Text = "discord.gg/frosthub"
+			TextButton2.Text = "discord.gg/funhub"
 		end)
 
 		return
@@ -1483,15 +1483,15 @@ end)
 
 spilled7.n41 = bit32.bxor(spilled4.n26, 262129688)
 spilled.fn29_5(spilled7.n41)
-spilled7.v17 = spilled.fn28_4(bit32.bxor(frosthub, 17238450), 30)
+spilled7.v17 = spilled.fn28_4(bit32.bxor(funhub, 17238450), 30)
 local num, label = spilled4.fn26(spilled7.v17, 0, 7, 30, 18, "0", 16, bit32.bxor(spilled7.n39, 635724466), spilled4.font, spilled6.theme.white, Enum.TextXAlignment.Center)
 spilled4.fn26(spilled7.v17, 0, 25, 30, 12, "FPS", 10, spilled3.n27 - 753317227, spilled4.font3, spilled6.theme.mute, Enum.TextXAlignment.Center)
 spilled7.n42 = bit32.bxor(spilled7.n39, 639905320)
 spilled.fn29_5(spilled7.n42)
 spilled7.v18 = spilled.fn28_4(bit32.bxor(num, 17238450), 56)
-local v19, label2 = spilled4.fn26(spilled7.v18, 0, 7, 34, 18, "0", 16, bit32.bxor(frosthub, 300940827), spilled4.font, spilled6.theme.white, Enum.TextXAlignment.Center)
+local v19, label2 = spilled4.fn26(spilled7.v18, 0, 7, 34, 18, "0", 16, bit32.bxor(funhub, 300940827), spilled4.font, spilled6.theme.white, Enum.TextXAlignment.Center)
 spilled7.n43 = bit32.band(spilled7.n39, 4294967295)
-spilled7.n44 = bit32.band(frosthub, 4294967295)
+spilled7.n44 = bit32.band(funhub, 4294967295)
 spilled7.n45 = bit32.band(spilled7.n43, 65535)
 spilled7.n46 = bit32.rshift(spilled7.n43, 16)
 spilled7.n47 = bit32.band(spilled7.n44, 65535)
@@ -1534,7 +1534,7 @@ for _, key in ipairs({ "Main", "Visual", "Player", "Utils" }) do
 	spilled4.n26 = bit32.bxor(spilled7.n50, 355747096)
 end
 
-spilled4.fn22(math.clamp(tonumber(spilled6.tbl2.get("frosthub:tab", 1)) or 1, 1, #spilled4.list))
+spilled4.fn22(math.clamp(tonumber(spilled6.tbl2.get("funhub:tab", 1)) or 1, 1, #spilled4.list))
 
 local color2 = Color3.new(0.43529412150382996, 0.51372551918029785, 0.65098041296005249)
 spilled7.n51 = spilled3.n27 + 1320797162
@@ -2034,14 +2034,14 @@ if not flag2 then
 	spilled7.connect3__2(spilled7.renderStepped2, spilled7.v21__2)
 
 	spilled6.tbl3.snowGui = spilled6.fn("ScreenGui", {
-		Name = "FrostHub_Snow",
+		Name = "FunHub_Snow",
 		ResetOnSpawn = false,
 		IgnoreGuiInset = false,
 		DisplayOrder = 1001,
 	}, spilled4.instance)
 
 	spilled6.tbl3.flakeGui = spilled6.fn("ScreenGui", {
-		Name = "FrostHub_Flakes",
+		Name = "FunHub_Flakes",
 		ResetOnSpawn = false,
 		IgnoreGuiInset = true,
 		DisplayOrder = 997,
@@ -2690,7 +2690,7 @@ spilled6.tbl3.setAccent = function(slate, arg)
 
 	spilled4.Frame10.Position = UDim2.fromScale(slate:ToHSV(), 0.5)
 	if arg then
-		spilled6.tbl2.set("frosthub:accent", slate:ToHex())
+		spilled6.tbl2.set("funhub:accent", slate:ToHex())
 		return
 	end
 end
@@ -2766,7 +2766,7 @@ spilled6.tbl.connect(spilled4.UserInputService.InputEnded, function(input)
 			return
 		end
 		flag3 = false
-		spilled6.tbl2.set("frosthub:accent", spilled6.theme.slate:ToHex())
+		spilled6.tbl2.set("funhub:accent", spilled6.theme.slate:ToHex())
 		return
 	end
 end)
@@ -2790,7 +2790,7 @@ spilled6.tbl.connect(spilled4.UserInputService.InputBegan, function(input)
 end)
 
 local ok2, result = pcall(function()
-	return Color3.fromHex(spilled6.tbl2.get("frosthub:accent", ""))
+	return Color3.fromHex(spilled6.tbl2.get("funhub:accent", ""))
 end)
 
 spilled7.setAccent = spilled6.tbl3.setAccent
@@ -2816,7 +2816,7 @@ spilled4.n50 = bit32.band(spilled7.n57__2, spilled4.n2)
 spilled6.tbl3.open = false
 spilled4.Frame.Visible = false
 spilled6.tbl3.introBusy = true
-local flag4 = spilled6.tbl2.get("frosthub:winOpen", true) ~= false
+local flag4 = spilled6.tbl2.get("funhub:winOpen", true) ~= false
 
 spilled6.tbl3.intro(function()
 	spilled6.tbl3.introBusy = false
@@ -2828,7 +2828,7 @@ spilled6.tbl3.intro(function()
 	end
 end)
 
-spilled4.frostHub = {
+spilled4.funHub = {
 	Toast = spilled6.tbl3.toast,
 	Open = spilled6.tbl3.setOpen,
 	Unload = spilled6.tbl.stop,
@@ -2907,13 +2907,13 @@ spilled4.frostHub = {
 	end,
 }
 
-spilled4.genv.FrostHub = spilled4.frostHub
+spilled4.genv.FunHub = spilled4.funHub
 spilled4.Players = game:GetService("Players")
 spilled4.RunService = game:GetService("RunService")
 spilled3.Lighting = game:GetService("Lighting")
 spilled6.localPlayer = spilled4.Players.LocalPlayer
 spilled4.humanoidStateType = Enum.HumanoidStateType
-spilled4.ScreenGui2 = spilled6.fn("ScreenGui", { Name = "FrostHub_ESP", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 990 }, spilled4.instance)
+spilled4.ScreenGui2 = spilled6.fn("ScreenGui", { Name = "FunHub_ESP", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 990 }, spilled4.instance)
 spilled4.n3 = bit32.bxor(spilled7.n58, spilled4.n50)
 
 spilled6.tbl5 = {
@@ -2925,7 +2925,7 @@ spilled6.tbl5 = {
 	own = setmetatable({}, { __mode = "k" }),
 }
 
-spilled6.tbl5.theirs = (function(arg) return function(F)local N,e,Q={},ipairs,getconnections and getconnections(F)or{};for F,s in e(Q)do F=s.FrostHubction;if F then if not( arg .own[F])then if isexecutorclosure then if not(isexecutorclosure(F))then N[#N+1]=F;end;else N[#N+1]=F;end;end;end;end;return N;end end)(spilled6.tbl5)
+spilled6.tbl5.theirs = (function(arg) return function(F)local N,e,Q={},ipairs,getconnections and getconnections(F)or{};for F,s in e(Q)do F=s.Function;if F then if not( arg .own[F])then if isexecutorclosure then if not(isexecutorclosure(F))then N[#N+1]=F;end;else N[#N+1]=F;end;end;end;end;return N;end end)(spilled6.tbl5)
 spilled6.tbl5.apart = function(F)local L,N,e=false,false;task.spawn(function()N,e=pcall(F);L=true;end);while true do local F=not L;if not F then break;end;task.wait();end;local F,L=N,e;return F,L;end
 
 spilled6.tbl5.kick = function(arg)
@@ -3058,9 +3058,9 @@ spilled7.n72 = bit32.band(spilled7.n71, 65535)
 spilled7.n73__2 = bit32.band(0 * spilled7.n72 + bit32.lshift(bit32.band(0 * bit32.rshift(spilled7.n71, 16) + 32768 * spilled7.n72, 65535), 16), 4294967295)
 spilled7.n74 = spilled4.n2 + (20819844 + (spilled7.n64 % 4294967296 - spilled7.n64 % 4294967296 % 1)) + (spilled7.n67 % 4294967296 - spilled7.n67 % 4294967296 % 1 + (spilled7.n70 % 4294967296 - spilled7.n70 % 4294967296 % 1 + (spilled7.n73__2 % 4294967296 - spilled7.n73__2 % 4294967296 % 1)))
 spilled3.v12 = spilled4.fn11(spilled7.n74 % 4294967296 - spilled7.n74 % 4294967296 % 1, spilled7.v31)
-spilled7.v32 = (function(arg, arg2, player) return function(e)local Q=CFrame.new(0,0,0,1,0,0,0,0.7,0,0,0,1);local function s(G)return CFrame.lookAt(G.Position,G.Position+G.LookVector.Unit,G.UpVector.Unit);end;local G,T,O=workspace.CurrentCamera;local D=G.FieldOfView;local function K()if O then if G.CFrame==O then G.CFrame=T;end;end;O=nil;end;local k=false;local w=game:GetService("ReplicatedStorage"):FindFirstChild("FlashShared",true);local n,c=pcall(require,w);local w;if n and type(c)=="table"and c.BuildComputeParams then local n=c.BuildComputeParams;local function R(f)local g=isreadonly and isreadonly(c);if g then setreadonly(c,false);end;local o=pcall(function()c.BuildComputeParams=f;end);if g then setreadonly(c,true);end;return o;end;k=R(function(c,f,...)return n(c,typeof(f)=="CFrame"and s(f)or f,...);end);e(function()R(n);end);w=k;else w=k;end; arg .stretched=true; arg2 :BindToRenderStep("FrostHub_StretchUndo",Enum.RenderPriority.Camera.Value-2,K); arg2 :BindToRenderStep("FrostHub_Stretch",Enum.RenderPriority.Last.Value-2,function()G=workspace.CurrentCamera;if  arg .resetting then return;elseif not w then if  player .Character then if  player .Character:FindFirstChild("Flash Teleport")then return;end;end;end;T=s(G.CFrame);O=T*Q;local F=G;F.CFrame,F.FieldOfView=O,100;end);e(function() arg2 :UnbindFromRenderStep("FrostHub_Stretch"); arg2 :UnbindFromRenderStep("FrostHub_StretchUndo");K(); arg .stretched=false;local F=G;F.FieldOfView= arg .fov or D;end);end end)(spilled6.tbl5, spilled4.RunService, spilled6.localPlayer)
+spilled7.v32 = (function(arg, arg2, player) return function(e)local Q=CFrame.new(0,0,0,1,0,0,0,0.7,0,0,0,1);local function s(G)return CFrame.lookAt(G.Position,G.Position+G.LookVector.Unit,G.UpVector.Unit);end;local G,T,O=workspace.CurrentCamera;local D=G.FieldOfView;local function K()if O then if G.CFrame==O then G.CFrame=T;end;end;O=nil;end;local k=false;local w=game:GetService("ReplicatedStorage"):FindFirstChild("FlashShared",true);local n,c=pcall(require,w);local w;if n and type(c)=="table"and c.BuildComputeParams then local n=c.BuildComputeParams;local function R(f)local g=isreadonly and isreadonly(c);if g then setreadonly(c,false);end;local o=pcall(function()c.BuildComputeParams=f;end);if g then setreadonly(c,true);end;return o;end;k=R(function(c,f,...)return n(c,typeof(f)=="CFrame"and s(f)or f,...);end);e(function()R(n);end);w=k;else w=k;end; arg .stretched=true; arg2 :BindToRenderStep("FunHub_StretchUndo",Enum.RenderPriority.Camera.Value-2,K); arg2 :BindToRenderStep("FunHub_Stretch",Enum.RenderPriority.Last.Value-2,function()G=workspace.CurrentCamera;if  arg .resetting then return;elseif not w then if  player .Character then if  player .Character:FindFirstChild("Flash Teleport")then return;end;end;end;T=s(G.CFrame);O=T*Q;local F=G;F.CFrame,F.FieldOfView=O,100;end);e(function() arg2 :UnbindFromRenderStep("FunHub_Stretch"); arg2 :UnbindFromRenderStep("FunHub_StretchUndo");K(); arg .stretched=false;local F=G;F.FieldOfView= arg .fov or D;end);end end)(spilled6.tbl5, spilled4.RunService, spilled6.localPlayer)
 spilled3.v13 = spilled4.fn11(bit32.bxor(spilled4.n4, 20819844), spilled7.v32)
-spilled7.v33 = (function(callback2, player, callback3, arg, instance2, callback4) return function(G)local T={"Inverse","inverse","Inverted","inverted","InverseControls","FlipControls","ReverseControls","IsInverted","isInverted","ControlsInverted","InvertMovement","FlipMovement","Reversed","reversed","Confused","confused","Confusion","Dizzy","dizzy","Drunk","drunk","Negative","negative"};local function O(D,K)local k=D.Name:lower();for D,D in ipairs(K)do if k:find(D,1,true)then return true;end;end;end;local D,K={"bee","hive","honey","buzz"},{"inverse","invert","flipcontrol","reversecontrol","confus"};local k,w,w=workspace.CurrentCamera, callback2 ();local n=k.FieldOfView;local k= player .CameraMinZoomDistance;local c= player .CameraMaxZoomDistance;local R=w and w.CameraOffset or Vector3.new(0.0,0.0,0.0);local w,f=pcall(function()local g=require( player .PlayerScripts.PlayerModule);return g:GetControls();end);local g=w and f.moveFrostHubction;local function o(instance3)if instance3 and next(instance3:GetAttributes())then for E,E in ipairs(T)do if instance3:GetAttribute(E)~=nil then instance3:SetAttribute(E,nil);end;end;end;end;local function T(arg2)o(arg2);if arg2:IsA("LuaSourceContainer")and O(arg2,K)then arg2:Destroy();elseif O(arg2,D)then if arg2:IsA("Sound")then arg2:Stop();arg2.Volume=0;elseif arg2:IsA("ScreenGui")then arg2.Enabled=false;elseif arg2:IsA("GuiObject")then arg2.Visible=false;elseif arg2:IsA("PostEffect")then arg2:Destroy();end;else return;end;end;local function fn35(E)local u,V=E.Name:lower(),E:IsA("ColorCorrectionEffect")and E.TintColor;if u=="blue"or u=="discoeffect"or u:find("yellow")or O(E,D)or O(E,K)or V and(E.Saturation<=-0.9 or E.Contrast<=-0.9 or V.R>=0.8 and V.G>=0.65 and V.B<=0.55)then E:Destroy();end;end; callback3 (G,0.1,function()local e,O,D= callback2 ();local L={ player ,e,O,D};for e,e in ipairs(L)do o(e);end;if O then O.CameraOffset=R;end;if g then if f.moveFrostHubction~=g then f.moveFrostHubction=g;end;end;if not( arg .stretched)then workspace.CurrentCamera.FieldOfView= arg .fov or n;end; player .CameraMinZoomDistance=k; player .CameraMaxZoomDistance=c;end);w=ipairs;for F,F in w( instance2 :GetChildren())do fn35(F);end;G( instance2 .DescendantAdded:Connect(fn35));G( player .CharacterAdded:Connect(function(F) callback4 (G,F,T);end));if  player .Character then  callback4 (G, player .Character,T);end; callback4 (G, player ,T);end end)(spilled4.fn14, spilled6.localPlayer, spilled4.v, spilled6.tbl5, spilled3.Lighting, spilled4.callback)
+spilled7.v33 = (function(callback2, player, callback3, arg, instance2, callback4) return function(G)local T={"Inverse","inverse","Inverted","inverted","InverseControls","FlipControls","ReverseControls","IsInverted","isInverted","ControlsInverted","InvertMovement","FlipMovement","Reversed","reversed","Confused","confused","Confusion","Dizzy","dizzy","Drunk","drunk","Negative","negative"};local function O(D,K)local k=D.Name:lower();for D,D in ipairs(K)do if k:find(D,1,true)then return true;end;end;end;local D,K={"bee","hive","honey","buzz"},{"inverse","invert","flipcontrol","reversecontrol","confus"};local k,w,w=workspace.CurrentCamera, callback2 ();local n=k.FieldOfView;local k= player .CameraMinZoomDistance;local c= player .CameraMaxZoomDistance;local R=w and w.CameraOffset or Vector3.new(0.0,0.0,0.0);local w,f=pcall(function()local g=require( player .PlayerScripts.PlayerModule);return g:GetControls();end);local g=w and f.moveFunction;local function o(instance3)if instance3 and next(instance3:GetAttributes())then for E,E in ipairs(T)do if instance3:GetAttribute(E)~=nil then instance3:SetAttribute(E,nil);end;end;end;end;local function T(arg2)o(arg2);if arg2:IsA("LuaSourceContainer")and O(arg2,K)then arg2:Destroy();elseif O(arg2,D)then if arg2:IsA("Sound")then arg2:Stop();arg2.Volume=0;elseif arg2:IsA("ScreenGui")then arg2.Enabled=false;elseif arg2:IsA("GuiObject")then arg2.Visible=false;elseif arg2:IsA("PostEffect")then arg2:Destroy();end;else return;end;end;local function fn35(E)local u,V=E.Name:lower(),E:IsA("ColorCorrectionEffect")and E.TintColor;if u=="blue"or u=="discoeffect"or u:find("yellow")or O(E,D)or O(E,K)or V and(E.Saturation<=-0.9 or E.Contrast<=-0.9 or V.R>=0.8 and V.G>=0.65 and V.B<=0.55)then E:Destroy();end;end; callback3 (G,0.1,function()local e,O,D= callback2 ();local L={ player ,e,O,D};for e,e in ipairs(L)do o(e);end;if O then O.CameraOffset=R;end;if g then if f.moveFunction~=g then f.moveFunction=g;end;end;if not( arg .stretched)then workspace.CurrentCamera.FieldOfView= arg .fov or n;end; player .CameraMinZoomDistance=k; player .CameraMaxZoomDistance=c;end);w=ipairs;for F,F in w( instance2 :GetChildren())do fn35(F);end;G( instance2 .DescendantAdded:Connect(fn35));G( player .CharacterAdded:Connect(function(F) callback4 (G,F,T);end));if  player .Character then  callback4 (G, player .Character,T);end; callback4 (G, player ,T);end end)(spilled4.fn14, spilled6.localPlayer, spilled4.v, spilled6.tbl5, spilled3.Lighting, spilled4.callback)
 spilled7.n75 = spilled4.n3 + 1853708743
 spilled3.v14 = spilled4.fn11(spilled7.n75 % 4294967296 - spilled7.n75 % 4294967296 % 1, spilled7.v33)
 spilled6.tbl5.stand = function(F)if F.CFrame.UpVector.Y>0.7 then return;end;local L=F.CFrame.LookVector*Vector3.new(1,0,1);L=if L.Magnitude<0.05 then workspace.CurrentCamera.CFrame.LookVector*Vector3.new(1,0,1)else L;F.CFrame=CFrame.lookAt(F.Position,F.Position+(L.Magnitude>0.05 and L.Unit or Vector3.new(0,0,-1)));end
@@ -3142,7 +3142,7 @@ spilled4.tbl13 = {
 			local v51
 
 			for _, v52 in pairs(debug.getupvalues(v48)) do
-				if type(v52) == "table" and type(rawget(v52, "RemoteFrostHubction")) == "function" then
+				if type(v52) == "table" and type(rawget(v52, "RemoteFunction")) == "function" then
 					v51 = v52
 				end
 			end
@@ -3150,7 +3150,7 @@ spilled4.tbl13 = {
 			if v49 and v50 then
 				if v51 then
 					local apart, v52 = spilled6.tbl5.apart(function()
-						return v51:RemoteFrostHubction(v49)
+						return v51:RemoteFunction(v49)
 					end)
 
 					if apart then
@@ -3241,7 +3241,7 @@ local fn39 = (function(player) return function(...)local F,N=ipairs,{...};for e,
 spilled7.v48 = (function(tbl14) return function(F)local N=F:IsA("Tool")and  tbl14 [F.Name:lower():gsub("[%s'_%-]","")]or false;return N;end end)(spilled4.tbl6)
 spilled6.tbl5.mounts = { "Flying Carpet", "Witch's Broom", "Santa's Sleigh", "Cupid's Wings", "Waverider", "Flying Bee" }
 spilled7.n79__2 = bit32.bxor(spilled4.n2, 252943790)
-spilled6.tbl5.mount = spilled6.tbl2.get("frosthub:mount", "Flying Carpet")
+spilled6.tbl5.mount = spilled6.tbl2.get("funhub:mount", "Flying Carpet")
 local fn40 = (function(arg, callback2) return function(F)local e=F and F:FindFirstChild( arg .mount);if e then if  callback2 (e)then return e;end;end;local L,e=ipairs,F and F:GetChildren()or{};for F,F in L(e)do if  callback2 (F)then return F;end;end;end end)(spilled6.tbl5, spilled7.v48)
 local fn41 = (function(arg) return function(F) arg .toolsBusy=os.clock()+F;end end)(spilled6.tbl5)
 local v49 = (function(arg) return function()local F,N=os.clock(), arg .toolsBusy or 0;return F<N;end end)(spilled6.tbl5)
@@ -3275,7 +3275,7 @@ end
 function spilled.fn52_10(F,L,N)F.Velocity=Vector3.new(L.X,N or F.Velocity.Y,L.Z);end
 spilled4.v51 = (function(callback3, arg) return function()local F,e= callback3 ();if not e then return false;end;local L,Q=ipairs,{"Giant","IsGiant","GiantPotion","GiantPotioned","GiantPotionActive","UsingGiantPotion"};for s,G in L(Q)do s={ arg ,F};for N,Q in ipairs(s)do N=Q:GetAttribute(G);if N==true then return true;elseif N==1 then return true;end;end;end;if F:GetScale()>=2.3 then return true;end;L={"BodyHeightScale","BodyDepthScale","BodyWidthScale","HeadScale"};for N,N in ipairs(L)do F=e:FindFirstChild(N);if F then if F:IsA("NumberValue")then if F.Value>=2.3 then return true;end;end;end;end;return false;end end)(spilled4.fn14, spilled6.localPlayer)
 spilled4.tbl15 = { on = false, giant = false, speed = 29.4, giantSpeed = 34.5, lastTrip = -99 }
-spilled7.v58 = (function(arg, callback3, callback4, callback5, player, callback6, arg2, arg3, arg4, callback7, callback8, arg5) return function(Q)local s,G,T,O,D,K=Vector3.new(1,0,1),19,32.5,{"flyingcarpet","witchsbroom","santassleigh","heartballoon","cupidswings","waverider","surfboard"},{"invisibilitycloak","invisible","cloak","ghost","shadow"},{}; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (K,0,Enum.KeyCode.W,Enum.KeyCode.A,Enum.KeyCode.S,Enum.KeyCode.D,Enum.KeyCode.Up,Enum.KeyCode.Left,Enum.KeyCode.Down,Enum.KeyCode.Right);local k={BodyVelocity=true,BodyPosition=true,BodyGyro=true,BodyForce=true,AlignPosition=true,AlignOrientation=true,LinearVelocity=true,AngularVelocity=true,VectorForce=true};local w=RaycastParams.new();w.FilterType=Enum.RaycastFilterType.Exclude;local n,c;local function R()local f,g=ipairs,n or{};for o,o in f(g)do o:Destroy();end;f=c and c:FindFirstChildOfClass("Humanoid");if f then f:SetStateEnabled( arg .FallingDown,true);end;n,c=nil,nil;end;Q(R);local function f(g,o,num3,E)if(if n then c~=g else not n)or not n[1].Parent then R();local u,V,a= callback3 ("Attachment",{Name="FrostHub_Move"},o), callback3 ("Attachment",{Name="FrostHub_Move"},o),{};local z={Name="FrostHub_Move",Attachment0=u,Attachment1=V,VelocityConstraintMode=Enum.VelocityConstraintMode.Plane,PrimaryTangentAxis=Vector3.new(1,0,0),SecondaryTangentAxis=Vector3.new(0,0,1),RelativeTo=Enum.ActuatorRelativeTo.World,MaxForce=1000000,PlaneVelocity=Vector2.new()}; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (a,0, callback3 ("LinearVelocity",z,o),u,V);n,c=a,g;g:FindFirstChildOfClass("Humanoid"):SetStateEnabled( arg .FallingDown,false);end;n[1].PlaneVelocity=Vector2.new(num3,E);end;local F;local n=-9;local c=-9;local g=Vector3.zero;local function o(arg6)if os.clock()-n>0.5 then local E= callback4 ();local u=E and(E:FindFirstChild("DeliveryHitbox",true));local E,V,a=u and  callback5 (u),os;a,F=V.clock(),E;n=a;end;local n=F and F.Parent and((arg6.Position-F.Position)*s).Magnitude or 1/0;return n;end;local function F(n,num3,E)return o(n)<=(T+(E or 0))*math.clamp(num3/30,0.6,3);end;local function T()local n=tostring( player :GetAttribute("StealingPlayer")or"");local flag6= callback6 ()and n~=""and n~= player .Name and n~= player .DisplayName and n~=tostring( player .UserId);return flag6;end;local n;local function fn53()if  callback6 ()then n={start=os.clock(),spots={}};elseif n then local E;E,n=os.clock(),nil; arg2 .lastTrip=E;end;end;Q( player :GetAttributeChangedSignal("Stealing"):Connect(fn53));fn53();local function fn54(E,u,V)local a,z=os.clock(), arg3 .techAt or-99;if n then if z<=( arg2 .lastTrip or-99)then return false;elseif z>n.start+0.5 then return false;elseif n.start-z>10 then return false;end;else return false;end;if o(u)==1/0 then return true;end;if not(n.run)then z=n.spots;z[#z+1]={a,u.Position*s};while#z>2 and a-z[1][1]>0.3 do table.remove(z,1);end;local o=a-z[1][1];local _,x=o>0.05 and(u.Position*s-z[1][2]).Magnitude/o or 0,E:GetState();o=E.PlatformStand or x== arg .Physics or x== arg .Ragdoll or x== arg .FallingDown or math.max( player :GetAttribute("RagdollEndTime")or 0,E.Parent:GetAttribute("RagdollEndTime")or 0)>workspace:GetServerTimeNow();if o or _<V*0.4 then if a-n.start<=2.5 then return true;end;end;n.run=a;end;if n.free==nil then if F(u,V,35)then E=n;E.free=a-n.run<=3;end;end;if n.free~=nil then V=n;return V.free;end;z=a-n.run;return z<=3;end;local N,n,o,E=1,false,0,0;local function u()N,n,o,E=1,false,0,0;end;local function V(a,z)local _=workspace.CurrentCamera;local x=_ and _.CFrame.LookVector*s;_=x and x.Magnitude>0.01 and Vector3.new(-x.Unit.Z,0,x.Unit.X)or Vector3.new(1,0,0);x=_*N*0.85;if z then return a+(x-a.Unit*x:Dot(a.Unit));end;z,_=a+x,math.max(a.Magnitude,0.01);return z.Magnitude>_ and z.Unit*_ or z;end;local function a(z,_)local x=os.clock();if n then if x<o then return V(z,_);end;end;n=false;if x>=E then local b,B,I;b,B,I,n=x+0.035,x+0.025,-N,true;o,E,N=b,B,I;return V(z,_);end;return z;end;local function N(n,o,E)if E.Magnitude<0.05 then return E;end;w.FilterDescendantsInstances={n};local V,z=E.Unit*2.2,{0,1.2};for _,_ in ipairs(z)do n=workspace:Raycast(o.Position+Vector3.new(0,_,0),V,w);_=n and n.Instance.CanCollide and math.abs(n.Normal.Y)<0.5 and n.Normal*s;E=if _ then if _.Magnitude>0.01 then E-_.Unit*math.min(E:Dot(_.Unit),0)else E else E;end;return E;end;local function w(n,o)for E,V in ipairs(n:GetChildren())do E=V.Name:lower():gsub("['`%-%s]","");for n,n in ipairs(o)do if E:find(n,1,true)then return V;end;end;end;end;Q( arg4 .RenderStepped:Connect(function()local e,Q,n= callback7 ();if not n then return;end;local o,E= arg2 .giant and  callback8 ()and  arg2 .giantSpeed or  arg2 .on and  arg2 .speed,e:FindFirstChildOfClass("Tool");if E then if E.Name=="Flash Teleport"or E.Name=="Flash"then c=os.clock();elseif E.Name=="Flash Item"then c=os.clock();end;end;if(if o then  arg3 .semi else not o)or  arg3 .carpetOn or  arg3 .flying or  arg3 .resetting then R();return;elseif os.clock()-c<0.35 then R();return;end;E=Q:GetState();if Q.PlatformStand or E== arg .Physics then g=Vector3.new(0.0,0.0,0.0);R();return;elseif E== arg .Ragdoll then g=Vector3.new(0.0,0.0,0.0);R();return;end;if n.CFrame.UpVector.Y<0.5 or E== arg .FallingDown or E== arg .GettingUp then R();return;end;if w(e,O)then R();return;end;if w(e,D)then R();if Q.WalkSpeed<16 then Q.WalkSpeed=16;end;for O,O in ipairs(n:GetChildren())do if k[O.ClassName]then O:Destroy();end;end;return;end;local O,D=Q.MoveDirection,T();if D and not(D and(fn54(Q,n,o)))then E=F(n,o);if O.Magnitude>0.05 then if F(n,o,35)then O=a(O,not E);else u();end;else u();end;o=if E then G else o;else u();end;if O.Magnitude>0 then g=O;else E,Q=ipairs,false;for F,F in E(K)do Q=Q or( arg5 :IsKeyDown(F));end;O=Q and not  arg5 :GetFocusedTextBox()and g or Vector3.new(0.0,0.0,0.0);end;O=N(e,n,O*s);f(e,n,O.X*o,O.Z*o);end));end end)(spilled4.humanoidStateType, spilled6.fn, spilled4.fn17, spilled4.fn15, spilled6.localPlayer, fn43, spilled4.tbl15, spilled6.tbl5, spilled4.RunService, spilled4.fn14, spilled4.v51, spilled4.UserInputService)
+spilled7.v58 = (function(arg, callback3, callback4, callback5, player, callback6, arg2, arg3, arg4, callback7, callback8, arg5) return function(Q)local s,G,T,O,D,K=Vector3.new(1,0,1),19,32.5,{"flyingcarpet","witchsbroom","santassleigh","heartballoon","cupidswings","waverider","surfboard"},{"invisibilitycloak","invisible","cloak","ghost","shadow"},{}; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (K,0,Enum.KeyCode.W,Enum.KeyCode.A,Enum.KeyCode.S,Enum.KeyCode.D,Enum.KeyCode.Up,Enum.KeyCode.Left,Enum.KeyCode.Down,Enum.KeyCode.Right);local k={BodyVelocity=true,BodyPosition=true,BodyGyro=true,BodyForce=true,AlignPosition=true,AlignOrientation=true,LinearVelocity=true,AngularVelocity=true,VectorForce=true};local w=RaycastParams.new();w.FilterType=Enum.RaycastFilterType.Exclude;local n,c;local function R()local f,g=ipairs,n or{};for o,o in f(g)do o:Destroy();end;f=c and c:FindFirstChildOfClass("Humanoid");if f then f:SetStateEnabled( arg .FallingDown,true);end;n,c=nil,nil;end;Q(R);local function f(g,o,num3,E)if(if n then c~=g else not n)or not n[1].Parent then R();local u,V,a= callback3 ("Attachment",{Name="FunHub_Move"},o), callback3 ("Attachment",{Name="FunHub_Move"},o),{};local z={Name="FunHub_Move",Attachment0=u,Attachment1=V,VelocityConstraintMode=Enum.VelocityConstraintMode.Plane,PrimaryTangentAxis=Vector3.new(1,0,0),SecondaryTangentAxis=Vector3.new(0,0,1),RelativeTo=Enum.ActuatorRelativeTo.World,MaxForce=1000000,PlaneVelocity=Vector2.new()}; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (a,0, callback3 ("LinearVelocity",z,o),u,V);n,c=a,g;g:FindFirstChildOfClass("Humanoid"):SetStateEnabled( arg .FallingDown,false);end;n[1].PlaneVelocity=Vector2.new(num3,E);end;local F;local n=-9;local c=-9;local g=Vector3.zero;local function o(arg6)if os.clock()-n>0.5 then local E= callback4 ();local u=E and(E:FindFirstChild("DeliveryHitbox",true));local E,V,a=u and  callback5 (u),os;a,F=V.clock(),E;n=a;end;local n=F and F.Parent and((arg6.Position-F.Position)*s).Magnitude or 1/0;return n;end;local function F(n,num3,E)return o(n)<=(T+(E or 0))*math.clamp(num3/30,0.6,3);end;local function T()local n=tostring( player :GetAttribute("StealingPlayer")or"");local flag6= callback6 ()and n~=""and n~= player .Name and n~= player .DisplayName and n~=tostring( player .UserId);return flag6;end;local n;local function fn53()if  callback6 ()then n={start=os.clock(),spots={}};elseif n then local E;E,n=os.clock(),nil; arg2 .lastTrip=E;end;end;Q( player :GetAttributeChangedSignal("Stealing"):Connect(fn53));fn53();local function fn54(E,u,V)local a,z=os.clock(), arg3 .techAt or-99;if n then if z<=( arg2 .lastTrip or-99)then return false;elseif z>n.start+0.5 then return false;elseif n.start-z>10 then return false;end;else return false;end;if o(u)==1/0 then return true;end;if not(n.run)then z=n.spots;z[#z+1]={a,u.Position*s};while#z>2 and a-z[1][1]>0.3 do table.remove(z,1);end;local o=a-z[1][1];local _,x=o>0.05 and(u.Position*s-z[1][2]).Magnitude/o or 0,E:GetState();o=E.PlatformStand or x== arg .Physics or x== arg .Ragdoll or x== arg .FallingDown or math.max( player :GetAttribute("RagdollEndTime")or 0,E.Parent:GetAttribute("RagdollEndTime")or 0)>workspace:GetServerTimeNow();if o or _<V*0.4 then if a-n.start<=2.5 then return true;end;end;n.run=a;end;if n.free==nil then if F(u,V,35)then E=n;E.free=a-n.run<=3;end;end;if n.free~=nil then V=n;return V.free;end;z=a-n.run;return z<=3;end;local N,n,o,E=1,false,0,0;local function u()N,n,o,E=1,false,0,0;end;local function V(a,z)local _=workspace.CurrentCamera;local x=_ and _.CFrame.LookVector*s;_=x and x.Magnitude>0.01 and Vector3.new(-x.Unit.Z,0,x.Unit.X)or Vector3.new(1,0,0);x=_*N*0.85;if z then return a+(x-a.Unit*x:Dot(a.Unit));end;z,_=a+x,math.max(a.Magnitude,0.01);return z.Magnitude>_ and z.Unit*_ or z;end;local function a(z,_)local x=os.clock();if n then if x<o then return V(z,_);end;end;n=false;if x>=E then local b,B,I;b,B,I,n=x+0.035,x+0.025,-N,true;o,E,N=b,B,I;return V(z,_);end;return z;end;local function N(n,o,E)if E.Magnitude<0.05 then return E;end;w.FilterDescendantsInstances={n};local V,z=E.Unit*2.2,{0,1.2};for _,_ in ipairs(z)do n=workspace:Raycast(o.Position+Vector3.new(0,_,0),V,w);_=n and n.Instance.CanCollide and math.abs(n.Normal.Y)<0.5 and n.Normal*s;E=if _ then if _.Magnitude>0.01 then E-_.Unit*math.min(E:Dot(_.Unit),0)else E else E;end;return E;end;local function w(n,o)for E,V in ipairs(n:GetChildren())do E=V.Name:lower():gsub("['`%-%s]","");for n,n in ipairs(o)do if E:find(n,1,true)then return V;end;end;end;end;Q( arg4 .RenderStepped:Connect(function()local e,Q,n= callback7 ();if not n then return;end;local o,E= arg2 .giant and  callback8 ()and  arg2 .giantSpeed or  arg2 .on and  arg2 .speed,e:FindFirstChildOfClass("Tool");if E then if E.Name=="Flash Teleport"or E.Name=="Flash"then c=os.clock();elseif E.Name=="Flash Item"then c=os.clock();end;end;if(if o then  arg3 .semi else not o)or  arg3 .carpetOn or  arg3 .flying or  arg3 .resetting then R();return;elseif os.clock()-c<0.35 then R();return;end;E=Q:GetState();if Q.PlatformStand or E== arg .Physics then g=Vector3.new(0.0,0.0,0.0);R();return;elseif E== arg .Ragdoll then g=Vector3.new(0.0,0.0,0.0);R();return;end;if n.CFrame.UpVector.Y<0.5 or E== arg .FallingDown or E== arg .GettingUp then R();return;end;if w(e,O)then R();return;end;if w(e,D)then R();if Q.WalkSpeed<16 then Q.WalkSpeed=16;end;for O,O in ipairs(n:GetChildren())do if k[O.ClassName]then O:Destroy();end;end;return;end;local O,D=Q.MoveDirection,T();if D and not(D and(fn54(Q,n,o)))then E=F(n,o);if O.Magnitude>0.05 then if F(n,o,35)then O=a(O,not E);else u();end;else u();end;o=if E then G else o;else u();end;if O.Magnitude>0 then g=O;else E,Q=ipairs,false;for F,F in E(K)do Q=Q or( arg5 :IsKeyDown(F));end;O=Q and not  arg5 :GetFocusedTextBox()and g or Vector3.new(0.0,0.0,0.0);end;O=N(e,n,O*s);f(e,n,O.X*o,O.Z*o);end));end end)(spilled4.humanoidStateType, spilled6.fn, spilled4.fn17, spilled4.fn15, spilled6.localPlayer, fn43, spilled4.tbl15, spilled6.tbl5, spilled4.RunService, spilled4.fn14, spilled4.v51, spilled4.UserInputService)
 local fn53 = spilled4.fn11(bit32.bxor(spilled7.n79__2, 237908522), spilled7.v58)
 
 spilled4.fn49 = function(arg)
@@ -3391,7 +3391,7 @@ end
 
 spilled6.tbl5.pickMount = function(mount)
 	spilled6.tbl5.mount = mount
-	spilled6.tbl2.set("frosthub:mount", mount)
+	spilled6.tbl2.set("funhub:mount", mount)
 	local v59, humanoid = spilled4.fn14()
 
 	if humanoid then
@@ -3483,7 +3483,7 @@ spilled7.techs[1] = "Ragdoll Tech"
 spilled7.techs[2] = "Speed Tech"
 spilled7.techs[3] = "Speed Rgdl Tech"
 spilled6.tbl5.techs = spilled7.techs
-spilled6.tbl5.techMode = spilled6.tbl2.get("frosthub:tech", "Ragdoll Tech")
+spilled6.tbl5.techMode = spilled6.tbl2.get("funhub:tech", "Ragdoll Tech")
 
 if not table.find(spilled6.tbl5.techs, spilled6.tbl5.techMode) then
 	spilled6.tbl5.techMode = "Ragdoll Tech"
@@ -3491,7 +3491,7 @@ end
 
 spilled6.tbl5.pickTech = function(techMode)
 	spilled6.tbl5.techMode = techMode
-	spilled6.tbl2.set("frosthub:tech", techMode)
+	spilled6.tbl2.set("funhub:tech", techMode)
 	if spilled6.tbl5.nameTech then
 		spilled6.tbl5.nameTech()
 		return
@@ -3566,24 +3566,24 @@ spilled6.tbl5.petModel = (function(callback3) return function(L,e)local Q,s,G,T=
 spilled4.v56 = (function(callback3) return function()local F,N= callback3 (),{};for L,e in ipairs(workspace.Plots:GetChildren())do L=e~=F and e:FindFirstChild("AnimalPodiums");for F,Q in ipairs(L and L:GetChildren()or{})do F=Q:FindFirstChild("Base")and Q.Base:FindFirstChild("Spawn");local L=F and(F:FindFirstChild("PromptAttachment"));for s,s in ipairs(L and L:GetChildren()or{})do if s:IsA("ProximityPrompt")then if s.ActionText=="Steal"then N[#N+1]={plot=e,prompt=s,name=s.ObjectText,sig=e.Name.."::"..Q.Name.."::"..s.ObjectText,at=F.Position};end;end;end;end;end;return N;end end)(spilled4.fn17)
 spilled4.tbl16 = {}
 spilled7.n86 = bit32.bxor(spilled7.n79__2, 373696485)
-spilled7.grabMode = spilled6.tbl2.get("frosthub:grabMode", "nearest")
+spilled7.grabMode = spilled6.tbl2.get("funhub:grabMode", "nearest")
 spilled7.n87__2 = spilled7.n85 + spilled7.n86
 spilled4.tbl16.mode = spilled7.grabMode
-spilled4.tbl16.sig = spilled6.tbl2.get("frosthub:prioritySig", "")
-spilled4.tbl16.name = spilled6.tbl2.get("frosthub:priorityName", "")
+spilled4.tbl16.sig = spilled6.tbl2.get("funhub:prioritySig", "")
+spilled4.tbl16.name = spilled6.tbl2.get("funhub:priorityName", "")
 
 spilled4.tbl16.pick = function(sig, name)
 	local tbl19 = spilled4.tbl16
 	spilled4.tbl16.sig = sig
 	tbl19.name = name
-	spilled6.tbl2.set("frosthub:prioritySig", sig)
-	spilled6.tbl2.set("frosthub:priorityName", name)
+	spilled6.tbl2.set("funhub:prioritySig", sig)
+	spilled6.tbl2.set("funhub:priorityName", name)
 end
 
 spilled4.tbl16.info = {}
 
-if spilled6.tbl2.get("frosthub:petPrices") ~= nil then
-	spilled6.tbl2.set("frosthub:petPrices", nil)
+if spilled6.tbl2.get("funhub:petPrices") ~= nil then
+	spilled6.tbl2.set("funhub:petPrices", nil)
 end
 
 spilled4.tbl16.learn = (function(arg, callback3, callback4) return function(F) arg .at=os.clock();local Q,s,G= callback3 (),{},ipairs;for N,N in G(F)do local F,G=ipairs,5;for T,O in F(Q)do T=O.plot==N.plot and  callback4 (O.holder.Position,N.at)or 1/0;if O.money~=""then if T<G then s[N.sig]=O;G=T;else end;else end;end;end;s[ arg .sig]=s[ arg .sig]or  arg .info[ arg .sig]; arg .info=s;end end)(spilled4.tbl16, spilled4.v61, spilled4.fn58)
@@ -3591,7 +3591,7 @@ spilled4.tbl16.find = (function(arg) return function(F)if  arg .name==""then ret
 spilled7.v62__2 = (function(arg, callback3, callback4, callback5, arg2, player, arg3, callback6, arg4, callback7, callback8, arg5, callback9, callback10, callback11, callback12) return function(D)local K,k,w,n=1.3,2.6,4.25,{};local c,R,f= arg .grabUI,{}; callback3 (D,0.3,function()n= callback4 ();end);D(function()c(nil); arg .grabTarget=nil;end);local function e(g)local o,o,o= callback5 ();return o and g.Parent and g.Parent.WorldPosition-o.Position or Vector3.new(9999,0,0);end;local function g(o)return e(o).Magnitude;end;local function o(arg6)local E=n;for u,u in ipairs(E)do if u.sig==arg6 then return u;end;end;end;local function fn61()if  arg2 .mode=="priority"then local E,u= arg2 .find,n;return E(u);end;local E,u=1/0,n;local n;for V,a in ipairs(u)do V=g(a.prompt);if V<E then E,n=V,a;else end;end;return n;end;local function n(E,u)local V=R[E]and R[E][1]or E.MaxActivationDistance;return math.max(10,V>0 and V<=40 and V-u or 0)+w;end;local function w(E)local u=e(E);return u.Y>=4 and(u*Vector3.new(1,0,1)).Magnitude<=6 and 20 or n(E,1);end;local function E(u)local V=R[u];R[u]=nil;if V then if u.Parent then u.MaxActivationDistance,u.RequiresLineOfSight=V[1],V[2];end;end;end;D(function()for u in pairs(table.clone(R))do E(u);end;end);local u= arg .theirs;local function V(a)for z,z in ipairs(a)do task.spawn(z);end;end;local a=-1;local function z()local _=os.clock()-( arg .techTry or-99);return _<2.5;end;local function _()local x,b,B= player .Character,math.max, player :GetAttribute("RagdollEndTime")or 0;return b(B,x and x:GetAttribute("RagdollEndTime")or 0);end;local function x()local b,B=_(),workspace:GetServerTimeNow();if b>B then if b~=a then if os.clock()-( arg .techTry or-99)<2 then local I;I,a= arg .techTry,b; arg .techAt=I;end;end;end;local I=math.abs(b-a)<0.05 and 0 or math.max(0,b-B);return I;end;local a={};local function b(B)for I in pairs(a)do if B then if I:IsDescendantOf(B)then I.CanCollide=true;a[I]=nil;end;else I.CanCollide=true;a[I]=nil;end;end;end;D(b);D( arg3 .Stepped:Connect(function()local B,I,I= callback5 ();local p=I and f and f.prompt.Parent and not  callback6 ()and e(f.prompt);if if p then p.Magnitude>25 else not p then if next(a)then b();end;return;end;local y=p.Y>=3 and(p*Vector3.new(1,0,1)).Magnitude<=12;if not y then b(B);end;p,B=ipairs, table.pack ( arg4 :GetPlayers());for b,b in p( (function(L)return  unpack (L,1,L.n);end) (B))do local F,B=ipairs,(b~= player or y)and  callback7 (b.Character)or{};for p,p in F(B)do if p.CanCollide then if b~= player then p.CanCollide=false;a[p]=true;elseif p~=I then if p.Position.Y>I.Position.Y+0.5 then p.CanCollide=false;a[p]=true;end;end;end;end;end;end));local F=D( callback8 (nil, arg5 .white, arg5 .white,1));D( arg3 .RenderStepped:Connect(function()local T=f and f.model and f.model.Parent and not  callback6 ()and f.model;local O=T and math.clamp((g(f.prompt)-8)/32,0,1)or 0;F.Adornee,F.Enabled=T or nil,O>0.01;if O<=0.01 then return;end;T= callback9 (150,90,255):Lerp( callback9 (80,170,255),(math.sin(os.clock()*2.4)+1)*0.5);F.FillColor,F.OutlineColor=T,T:Lerp( callback9 (255,255,255),0.45);F.FillTransparency,F.OutlineTransparency=1-0.3*O,1-O;end));local function F(T)local O,a=T.prompt, arg2 .mode;while true do local b=fn61();if O.Parent then if  arg2 .mode~=a then return false;elseif b then if b.sig~=T.sig then return false;elseif  callback6 ()then return false;elseif  arg .resetting then return false;elseif  arg .semiHold then return false;end;else return false;end;else return false;end;b=x();if b>0 then c("Ragdoll recovery",0,a,b);else c(T.name,0,a);end;if b<=K then if not(O.Enabled)then return false;end;if g(O)<=w(O)then break;end;end; arg3 .Heartbeat:Wait();end;local w,b,B=u(O.PromptButtonHoldBegan),u(O.Triggered),u(O.PromptButtonHoldEnded);if#w==0 then if#b==0 then if fireproximityprompt then fireproximityprompt(O);end;return false;end;end; callback10 (K+3);R[O]=R[O]or{O.MaxActivationDistance,O.RequiresLineOfSight};O.MaxActivationDistance=9000000000;O.RequiresLineOfSight=false;V(w);local R,u,I,p=os.clock(),_(),1/0,false;while true do w=O.Parent and  arg2 .mode==a and not( arg .resetting or  arg .semiHold);if not w then break;end;local w,y,h=os.clock()-R,g(O),n(O,0.5);if a=="priority"and  arg2 .sig~=T.sig then break;elseif not(o(T.sig))then break;end;if not(z())then if x()>0 then if _()>u+0.05 then break;end;end;end;if w>k then break;end;if w<K then c(T.name,w/K,a);else c("Stealing Now!",1,a,k-w);local T=y<=h and(x()<=0 or z());local K,k=T and( callback11 ()),math.abs(e(O).Y)>=4;K=K and(if y>h-(k and 3 or 4)then if y<I-(k and 0.03 or 0.02)then false else K else K);if K then if  tbl17 .potion or  tbl17 .ragdoll then if not( callback12 ())then task.spawn( fn57 );task.wait(0.15);end;end;if  tbl17 .ragdoll then if not(z())then  fn59 ();task.wait(0.08);end;end;if O.Parent then if  arg .semiHold then else if g(O)<=h then if x()<=0 then V(b);p=true;else if z()then V(b);p=true;else end;end;else end;end;else end;I=y;break;end;I=y;end; arg3 .RenderStepped:Wait();end;if not p then V(B);end;E(O);return p;end;while true do D= callback6 ();local L=(if D then not D else not( arg .resetting or  arg .semiHold))and fn61()or nil;local e=L and(not f or f.sig~=L.sig or not f.model);if e then L.model= arg .petModel(L.plot,L.at);elseif L then L.model=f.model;end;f=L; arg .grabTarget=L and L.model or nil;if L then if F(L)then  arg3 .Heartbeat:Wait();else task.wait(0.05);end;else if not( arg .semiHold)then c("Searching...",0, arg2 .mode);end;task.wait(0.05);end;end;end end)(spilled6.tbl5, spilled4.v, spilled4.v56, spilled4.fn14, spilled4.tbl16, spilled6.localPlayer, spilled4.RunService, fn43, spilled4.Players, spilled3.fn13, spilled4.v4, spilled6.theme, spilled4.color, fn41, fn45, spilled4.v51)
 spilled6.tbl5.autograb = spilled4.fn11(bit32.bxor(spilled4.n82, 20819844), spilled7.v62__2)
 spilled7.clamp = math.clamp
-spilled7.num3 = tonumber(spilled6.tbl2.get("frosthub:semiSlot", 1))
+spilled7.num3 = tonumber(spilled6.tbl2.get("funhub:semiSlot", 1))
 
 
 if spilled7.num3 then
@@ -4147,11 +4147,11 @@ spilled6.tbl5.antiCrash = spilled4.fn11(bit32.bxor(spilled7.n84, 409474511), fun
 	end))
 end)
 
-spilled7.v62 = (function(callback3, arg, callback4, callback5, callback6, arg2, callback7, callback8, callback9) return function(e)game:GetService("Players");local Q=game:GetService("RunService");pcall(function()Q:UnbindFromRenderStep("FrostHubSeeThrough");end);local Q=workspace.CurrentCamera;local s=Q and(Q:FindFirstChild("FrostHubSeeThrough"));if s then s:Destroy();end;local function G(T)if not T then return false;end;local O,D,K={"Stealing","steal","stolen","isStealing","IsStealing","IsSteal","issteal","Steal"},ipairs,{T,T.Character};for T,T in D(K)do if T then for D,K in ipairs(O)do D=T:GetAttribute(K);if D~=nil then if D~=false then if D~=0 then if D~=""then return true;end;end;end;end;end;end;end;return false;end;local T,O={enabled=true},{hasTarget=false,targetInst=nil}; callback3 (e,0.25,function()local N= arg .grabTarget;if  callback4 ()then N=nil;else if N and N.Parent then else local D,D,D= callback5 ();local K=D and  callback6 ()or{};local k= arg2 .mode=="priority"and  arg2 .find(K)or nil;if k then else if D then local w,n,c=ipairs,1/0,k;for R,f in w(K)do R= callback7 (f.at,D.Position);if R<n then n,c=R,f;else end;end;k=c;else end;end;N=k and  arg .petModel(k.plot,k.at)or nil;end;end;O.targetInst=N;O.hasTarget=N~=nil;end);do s,Q=game:GetService("Players"),game:GetService("RunService");local N,D,K=s.LocalPlayer,40,8;local s=Color3.fromRGB(150,90,255);local k=Color3.fromRGB(80,170,255);local w;pcall(function()w=gethui and gethui();end);w=w or game:GetService("CoreGui");local n=w:FindFirstChild("FrostHubTargetGlow");if n then n:Destroy();end;local n=Instance.new("Highlight");n.Name="FrostHubTargetGlow";n.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;n.Enabled=false;n.Parent=w;e(Q.RenderStepped:Connect(function()local Q,w=O and O.hasTarget and O.targetInst or nil,N.Character and N.Character:FindFirstChild("HumanoidRootPart");if  arg .hidden or  arg .grabTarget or not(Q and Q.Parent and w)or N:GetAttribute("Stealing")==true then if n.Enabled then n.Enabled=false;n.Adornee=nil;end;return;end;local N,c=pcall(Q.GetPivot,Q);if not N then return;end;N=math.clamp(((c.Position-w.Position).Magnitude-K)/(D-K),0,1);if N<=0.01 then if n.Enabled then n.Enabled=false;end;return;end;if n.Adornee~=Q then n.Adornee=Q;end;w=s:Lerp(k,(math.sin(os.clock()*2.4)+1)*0.5);n.FillColor=w;n.OutlineColor=w:Lerp(Color3.new(1,1,1),0.45);n.FillTransparency=1-0.3*N;n.OutlineTransparency=1-N;if not(n.Enabled)then n.Enabled=true;end;end));e(function()pcall(function()n:Destroy();end);end);end;do local N=game:GetService("Players");local Q=game:GetService("RunService");local s,D,K,k,w=N.LocalPlayer,300,8,0.3,0.2;local n=Instance.new("Folder");n.Name="FrostHubSeeThrough";local c,R={Script=true,LocalScript=true,ModuleScript=true,Sound=true,ParticleEmitter=true,Beam=true,Trail=true,Fire=true,Smoke=true,Sparkles=true,BillboardGui=true,SurfaceGui=true,ProximityPrompt=true,ClickDetector=true,Animator=true,AnimationController=true,Highlight=true,SelectionBox=true,PointLight=true,SpotLight=true,SurfaceLight=true,ForceField=true},{};local function f(g)local o,archivable={},ipairs;for E,E in archivable( callback8 (g))do if not(E.Archivable)then o[#o+1]=E;E.Archivable=true;end;end;archivable=g.Archivable;g.Archivable=true;local E,u=pcall(g.Clone,g);g.Archivable=archivable;for g,g in ipairs(o)do pcall(function()g.Archivable=false;end);end;return E and u or nil;end;local g,o=setmetatable,{__mode="k"};local tbl17=g({},o);local function g(o)if tbl17[o]==nil then tbl17[o]=# callback8 (o)>400;end;return tbl17[o];end;local function o(instance2)local E=instance2:FindFirstChild("HumanoidRootPart");if not E then return{},0;end;local u,V=pcall(E.GetConnectedParts,E,true);if u then if type(V)~="table"then return{},0;end;else return{},0;end;local u,a,z={},{},0;for _,x in ipairs(V)do if x:IsDescendantOf(instance2)then else if x:IsDescendantOf(n)then else E=x:FindFirstAncestorWhichIsA("Model")or x;E=if E==workspace then x else if E:FindFirstChild("AnimalPodiums")then x else if E:FindFirstChild("PlotSign")then x else if g(E)then x else E;if N:GetPlayerFromCharacter(E)then else if E:FindFirstChildOfClass("Humanoid")then else _=z+1;if not(a[E])then if#u<3 then a[E]=true;u[#u+1]=E;end;end;z=_;end;end;end;end;end;return u,z;end;local function g(num3)local E={};local function u(V)if V:IsA("Model")then if N:GetPlayerFromCharacter(V)then return;end;else return;end;local a,z=pcall(V.GetPivot,V);if not a then return;end;a=z.Position;if(a-num3).Magnitude>12 then return;end;local ok3,z=pcall(V.GetExtentsSize,V);if ok3 then if z.Magnitude>45 then return;elseif z.Magnitude<0.5 then return;end;else return;end;E[V]=a;end;for i,V in ipairs(workspace:GetChildren())do if V~=n and not V:IsA("Terrain")and not V:IsA("Camera")then if V:IsA("Model")then u(V);end;if V:IsA("Folder")or V:IsA("Model")then i=V.Name=="Plots";if i or(V:IsA("Folder"))then for a,a in ipairs(V:GetChildren())do if a:IsA("Model")then if i then for i2,child in ipairs(a:GetChildren())do if child:IsA("Model")then u(child);end;end;else u(a);end;end;end;end;end;end;end;return E;end;local function fn59(E,u,V)local a,z=N:GetPlayerFromCharacter(u),u:FindFirstChild("HumanoidRootPart");if a then if z then if not(G(a))then E.cand=nil;E.candHrp=nil;return nil;end;else E.cand=nil;E.candHrp=nil;return nil;end;else E.cand=nil;E.candHrp=nil;return nil;end;a=E.carry;if a then local G,_=pcall(a.GetPivot,a);if a.Parent then if G then if not((_.Position-z.Position).Magnitude>16)then return a;end;end;end;end;local G,_,x=g(z.Position),E.cand,E.candHrp;if _ and x then a=(z.Position-x).Magnitude;if a>1.5 then local g,x;for b,B in pairs(G)do V=_[b];if V then if b:IsDescendantOf(u)then else local u=(B-V).Magnitude;if u>1 then if math.abs(u-a)<2.5 then local u=(B-z.Position).Magnitude;if g then if u<g then g,x=u,b;else end;else g,x=u,b;end;else end;else end;end;else end;end;E.cand,E.candHrp=G,z.Position;return x;end;for g,u in pairs(G)do if not(_[g])then _[g]=u;end;end;return nil;end;E.cand,E.candHrp=G,z.Position;return nil;end;local function G(g,E)local u,V={},ipairs;for a,a in V( callback8 (g))do if not(a.Archivable)then u[#u+1]=a;a.Archivable=true;end;end;V=g.Archivable;g.Archivable=true;local a,z=pcall(g.Clone,g);g.Archivable=V;for _,_ in ipairs(u)do pcall(function()_.Archivable=false;end);end;if a then if not z then return nil;end;else return nil;end;local _,x={},{};local function b(B,I)local p,y=B:GetChildren(),I:GetChildren();if#p~=#y then return;end;for h=1,#p,1 do B,I=p[h],y[h];if B.ClassName==I.ClassName then if B:IsA("BasePart")then _[#_+1]={B,I};elseif B:IsA("Bone")then x[#x+1]={B,I};end;b(B,I);end;end;end;b(g,z);V=0;if N:GetPlayerFromCharacter(g)then a,u=o(g);for B,I in ipairs(a)do B=f(I);if B then if I:IsA("BasePart")then _[#_+1]={I,B};end;b(I,B);B.Parent=z;end;end;V=u;else end;if E then if E.Parent then if not(E:IsDescendantOf(g))then a=f(E);if a then b(E,a);a.Parent=z;end;end;end;end;if#_==0 then z:Destroy();return nil;end;E=ipairs;for f,f in E( callback8 (z))do if c[f.ClassName]then f:Destroy();elseif f:IsA("JointInstance")then f:Destroy();elseif f:IsA("Constraint")then f:Destroy();elseif f:IsA("NoCollisionConstraint")then f:Destroy();elseif f:IsA("WeldConstraint")then f:Destroy();elseif f:IsA("Humanoid")then f.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;f.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff;f.EvaluateStateMachine=false;end;end;E=g:FindFirstChild("HumanoidRootPart")or g.PrimaryPart;E=if E then if E:IsA("BasePart")then E else _[1][1]else _[1][1];a=nil;for c,c in ipairs(_)do a=if c[1]==E then c[2]else a;end;if a and a.Parent then else E,a=_[1][1],_[1][2];end;a={};for c,f in ipairs(_)do c=f[2];if c.Parent then c.CanCollide=false;c.CanQuery=false;c.CanTouch=false;c.CastShadow=false;c.AssemblyLinearVelocity=Vector3.new(0.0,0.0,0.0);c.Anchored=true;a[#a+1]=f;end;end;u={};for c,c in ipairs(x)do if c[2].Parent then u[#u+1]=c;end;end;local c,f={},{"Head","UpperTorso","Torso","HumanoidRootPart","RootPart","LeftFoot","RightFoot","Left Leg","Right Leg"};for _,x in ipairs(f)do _=g:FindFirstChild(x);if _ then if _:IsA("BasePart")then c[#c+1]=_;end;end;end;if#c==0 then c[1]=E;end;local _=1;pcall(function()_=z:GetScale();end);local x,b={},{};for B,I in ipairs(a)do x[B]=I[2];b[B]=I[2].CFrame;end;local B=3;pcall(function()B=g:GetExtentsSize().Magnitude*0.5;end);f={ext=V,tp=a,copy=z,root=E,anch=a,ap=x,ac=b,links={},bones=u,samples=c,base=_,s=1,rad=B};return f;end;local c={Script=true,LocalScript=true,ModuleScript=true,Sound=true,ParticleEmitter=true,Beam=true,Trail=true,Fire=true,Smoke=true,Sparkles=true,BillboardGui=true,SurfaceGui=true,ProximityPrompt=true,ClickDetector=true,Highlight=true,SelectionBox=true,PointLight=true,SpotLight=true,SurfaceLight=true};local function f(g)local E,u={},ipairs;for V,V in u( callback8 (g))do if not(V.Archivable)then E[#E+1]=V;V.Archivable=true;end;end;u=g.Archivable;g.Archivable=true;local V,a=pcall(g.Clone,g);g.Archivable=u;for z,z in ipairs(E)do pcall(function()z.Archivable=false;end);end;if V then if not a then return nil;end;else return nil;end;local z,_={},{};local function x(b,B)local I,p=b:GetChildren(),B:GetChildren();if#I~=#p then return;end;for y=1,#I,1 do B,b=I[y],p[y];if B.ClassName==b.ClassName then if B:IsA("Animator")then z[#z+1]={B,b,{}};elseif B:IsA("BasePart")then _[#_+1]={B,b};end;x(B,b);end;end;end;x(g,a);u=ipairs;for x,x in u( callback8 (a))do if c[x.ClassName]then x:Destroy();elseif x:IsA("BasePart")then x.CanCollide=false;x.CanQuery=false;x.CanTouch=false;x.CastShadow=false;elseif x:IsA("Humanoid")then x.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;x.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff;end;end;V=g.PrimaryPart or g:FindFirstChildWhichIsA("BasePart",true);if not V then a:Destroy();return nil;end;E=a.PrimaryPart or a:FindFirstChildWhichIsA("BasePart",true);if E then E.Anchored=true;E.AssemblyLinearVelocity=Vector3.new(0.0,0.0,0.0);E.AssemblyAngularVelocity=Vector3.new(0.0,0.0,0.0);end;local c=1;pcall(function()c=a:GetScale();end);local x=3;pcall(function()x=g:GetExtentsSize().Magnitude*0.5;end);local b,B,I,p={V},ipairs,-1/0;for y,y in B( callback8 (g))do if y:IsA("BasePart")then if y.Transparency<1 then if y.Position.Y>I then u=y.Position.Y;I,p=u,y;else end;else end;else end;end;if p then b[2]=p;end;E={rig=true,tp=_,copy=a,root=V,anims=z,samples=b,base=c,s=1,rad=x};return E;end;local function c(g)for E,u in ipairs(g.anims)do E={};if u[1].Parent and u[2].Parent then for g,V in ipairs(u[1]:GetPlayingAnimationTracks())do g=V.Animation;local a=g and g.AnimationId;if a then E[a]=true;local z=u[3][a];if z then else local _,x=pcall(u[2].LoadAnimation,u[2],g);if _ then if x then u[3][a]=x;x:Play(0,V.WeightTarget,V.Speed);z=x;else end;else end;end;if z then if not(z.IsPlaying)then z:Play(0,V.WeightTarget,V.Speed);end;if z.Speed~=V.Speed then z:AdjustSpeed(V.Speed);end;if math.abs(z.WeightTarget-V.WeightTarget)>0.01 then z:AdjustWeight(V.WeightTarget,0);end;if math.abs(z.TimePosition-V.TimePosition)>0.05 then z.TimePosition=V.TimePosition;end;end;end;end;end;for g,V in pairs(u[3])do if not(E[g])then if V.IsPlaying then V:Stop(0);end;end;end;end;end;local function g(E)local u=R[E];if not u then return;end;R[E]=nil;for E,E in ipairs(u.conns)do E:Disconnect();end;if u.data then pcall(function()u.data.copy:Destroy();end);end;end;local function E(u)if R[u]then return;end;local V={src=u,data=nil,dirty=true,dirtyAt=0,shown=false,occ=false,t=0,conns={}};local function a()V.dirty=true;V.dirtyAt=os.clock();end;V.conns[1]=u.DescendantAdded:Connect(function(z)if z:IsA("BasePart")or z:IsA("Accessory")then a();elseif z:IsA("Clothing")then a();elseif z:IsA("Decal")then a();elseif z:IsA("WrapLayer")then a();elseif z:IsA("SpecialMesh")then a();elseif z:IsA("SurfaceAppearance")then a();elseif z:IsA("Bone")then a();end;end);V.conns[2]=u.DescendantRemoving:Connect(function(z)if z:IsA("BasePart")then a();elseif z:IsA("Accessory")then a();elseif z:IsA("Clothing")then a();elseif z:IsA("Bone")then a();end;end);R[u]=V;end;local u=RaycastParams.new();u.FilterType=Enum.RaycastFilterType.Exclude;u.IgnoreWater=true;local function V(a)return a.Transparency>=0.95;end;local a,z,_,x,b={},24,{},{},{};local function B(I,p,y)return((I+4096)*8192+(p+4096))*8192+(y+4096);end;local function I(p)if p:IsA("BasePart")then if p.CanQuery then return false;elseif p.Transparency>=0.95 then return false;end;else return false;end;if p.Size.X+p.Size.Y+p.Size.Z<3 then return false;end;local y=workspace.CurrentCamera;if y then if p:IsDescendantOf(y)then return false;end;end;return true;end;local function p(y)local h,A=y.CFrame,y.Size;local Z,U,d,C=math.abs(h.RightVector.X)*A.X*0.5+math.abs(h.UpVector.X)*A.Y*0.5+math.abs(h.LookVector.X)*A.Z*0.5,math.abs(h.RightVector.Y)*A.X*0.5+math.abs(h.UpVector.Y)*A.Y*0.5+math.abs(h.LookVector.Y)*A.Z*0.5,math.abs(h.RightVector.Z)*A.X*0.5+math.abs(h.UpVector.Z)*A.Y*0.5+math.abs(h.LookVector.Z)*A.Z*0.5,h.Position;local i,H,W,M,J,q=math.floor((C.X-Z)/z),math.floor((C.X+Z)/z),math.floor((C.Y-U)/z),math.floor((C.Y+U)/z),math.floor((C.Z-d)/z),math.floor((C.Z+d)/z);if(H-i+1)*(M-W+1)*(q-J+1)>64 then A=x;A[#A+1]=y;return;end;for A=i,H,1 do for Z=W,M,1 do for d=J,q,1 do h=B(A,Z,d);U=_[h];if U then else U={};_[h]=U;end;U[#U+1]=y;end;end;end;end;local function y()local h={};for A in pairs(b)do if A.Parent then if I(A)then h[#h+1]=A;else b[A]=nil;end;else b[A]=nil;end;end;_,x={},{};for A,A in ipairs(h)do p(A);end;end;local h=false; callback9 (e,workspace,function(L)if L:IsA("BasePart")then if I(L)then if not(b[L])then b[L]=true;if h then p(L);end;end;end;end;end,function()y();h=true;end);local L,b,I,p=os.clock(),0,setmetatable,{__mode="k"};local A=I({},p);local function I(p,Z,U)local d=p.CFrame;local C,i,H=d:PointToObjectSpace(Z),d:VectorToObjectSpace(U),p.Size*0.5;local p,U,d,W,M=C.X,i.X,H.X,0,1;for J=1,3,1 do if J==2 then p,U,d=C.Y,i.Y,H.Y;else if J==3 then p,U,d=C.Z,i.Z,H.Z;else end;end;if math.abs(U)<1.0E-9 then if p<-d then return nil;elseif p>d then return nil;end;else Z,J=(-d-p)/U,(d-p)/U;if Z>J then Z,J=J,Z;else end;W,M=if Z>W then Z else W,if J<M then J else M;if W>M then return nil;end;end;end;if W<=0 then return nil;end;return W;end;local function p(Z,U,d,C)if not h then return nil;end;b+=1;local i=U-Z;U=i.Magnitude;if U>=0.05 then if not(U<1500)then return nil;end;else return nil;end;local H;local function W(M)if A[M]==b then return;end;A[M]=b;if M.Parent then if M.CanQuery then return;elseif M.Transparency>=0.95 then return;end;else return;end;if d and(M:IsDescendantOf(d))then return;elseif C then if M:IsDescendantOf(C)then return;end;end;local b=I(M,Z,i);if b then if b<0.995 then if H then if b<H then H=b;end;else H=b;end;end;end;end;local b=math.max(1,math.ceil(U/(z*0.5)));for I=0,b,1 do local A,d=Z+i*(I/b),_;U=d[B(math.floor(A.X/z),math.floor(A.Y/z),math.floor(A.Z/z))];if U then for z=1,#U,1 do W(U[z]);end;end;end;b=#x;for z=1,b,1 do W(x[z]);end;W=H and Z+i*H or nil;return W;end;local function z(_,x,b)local B=table.clone(a);B[#B+1]=b[1];B[#B+1]=n;for I=1,12,1 do b=x-_;if b.Magnitude<0.05 then break;end;u.FilterDescendantsInstances=B;I=workspace:Raycast(_,b,u);if not I then break;end;if not(V(I.Instance))then return I.Position;end;B[#B+1]=I.Instance;end;return nil;end;local function u(V,_)local x,b,B,I={V.src,s.Character},pcall(V.src.GetBoundingBox,V.src);if b then if not((B.Position-_).Magnitude<1500)then return nil;end;else return nil;end;b,V=I.X*0.35,I.Y*0.4;local A,Z,U={B.Position,B*Vector3.new(0,V,0),B*Vector3.new(0,-V,0),B*Vector3.new(b,0,0),B*Vector3.new(-b,0,0)};for b=1,#A,1 do I,B=z(_,A[b],x),p(_,A[b],x[1],x[2]);I=if B then if I then if(B-_).Magnitude<(I-_).Magnitude then B else I else B else I;if I then V=(I-_).Magnitude;if Z then if V<Z then Z,U=V,I;else end;else Z,U=V,I;end;else end;end;return U;end;local V,z,_={},0;local function x(b)for B in pairs(V)do V[B]=nil;end;table.clear(a);for B,B in ipairs(N:GetPlayers())do if B.Character then a[#a+1]=B.Character;end;end;if T and T.enabled then local T={};for a,B in ipairs(N:GetPlayers())do a=B~=s and B.Character;B=a and(a:FindFirstChild("HumanoidRootPart"));if B then local s=(B.Position-b).Magnitude;if s<=D then T[#T+1]={a,s};end;end;end;table.sort(T,function(s,D)return s[2]<D[2];end);for s=1,math.min(K,#T),1 do V[T[s][1]]=true;end;end;b=O and O.hasTarget and O.targetInst;if b then if b.Parent then if b:IsA("Model")then V[b]=true;end;end;end;b=os.clock();for s in pairs(V)do E(s);local T=R[s];T.seen=b;if T.data then if T.data.ext then if not(T.dirty)then if N:GetPlayerFromCharacter(s)then local D,D=o(s);if D~=T.data.ext then T.dirty=true;T.dirtyAt=b-1;end;end;end;end;end;if N:GetPlayerFromCharacter(s)then local D=fn59(T,s,b);if D~=T.carry then T.carry=D;T.dirty=true;T.dirtyAt=b-1;end;end;end;for s,T in pairs(R)do if s.Parent then if not(V[s])then if b-(T.seen or 0)>2 then g(s);end;end;else g(s);end;end;end;local function s(T)if T.shown then T.shown=false;T.data.copy.Parent=nil;end;end;Q:BindToRenderStep("FrostHubSeeThrough",Enum.RenderPriority.Last.Value+1,function()local T=workspace.CurrentCamera;if not T then return;end;if  arg .hidden or  arg .resetting then for F,F in pairs(R)do if F.data then s(F);end;end;return;end;if n.Parent~=T then n.Parent=T;end;local F,D,K=T.CFrame.Position,os.clock(),O and O.hasTarget and O.targetInst or nil;if K~=_ then if _ then if R[_]then T=_;if not(N:GetPlayerFromCharacter(T))then g(_);end;end;end;_,z=K,0;end;if D-z>0.25 then z=D;x(F);end;if h then if D-L>5 then L=D;y();end;end;for L,O in pairs(R)do if O.dirty then if D-O.dirtyAt>0.3 then O.dirty=false;if O.data then pcall(function()O.data.copy:Destroy();end);end;O.data=(N:GetPlayerFromCharacter(L)or not L:FindFirstChildWhichIsA("Animator",true))and G(L,O.carry)or f(L);O.shown=false;O.t=0;end;end;local N=O.data;if N then T=L==_;if N.tp and D-(O.tv or 0)>0.2 then O.tv=D;K=N.tp;for f=1,#K,1 do local o,v62=K[f][1],K[f][2];f=o.Parent and o.Transparency or 1;if v62.Transparency~=f then v62.Transparency=f;end;end;end;if D-O.t>(T and 0.03 or(O.occ and 0.12 or 0.2))then O.t=T and D or D+math.random()*0.04;local T=u(O,F);if T then O.wall=T;O.occ=true;O.clearAt=nil;else O.clearAt=O.clearAt or D;if D-O.clearAt>0.25 then O.occ=false;O.wall=nil;end;end;end;local T=N.root;local D=T.Parent and(T.Position-F).Magnitude or 0;D=if D<1500 then D else 0;local K,f=O.occ and(O.wall-F).Magnitude-k or 0,O.occ;if(if f then K<w else not f)or D<=0 then s(O);else local s=N.s;T=s*(D+N.rad);if s==1 or T>K or T<K*0.5 then s=math.clamp(K*0.85/(D+N.rad),0.01,1);if N.s~=1 and#(N.bones or{})>0 then local T=G(L,O.carry);if T then pcall(function()N.copy:Destroy();end);N=T;O.data=T;O.shown=false;else end;else end;pcall(function()N.copy:ScaleTo(N.base*s);end);N.s=s;else end;if N.rig then local G=L:GetPivot();N.copy:PivotTo(CFrame.new(F+(G.Position-F)*s)*G.Rotation);if not(O.shown)then O.shown=true;N.copy.Parent=n;end;c(N);else local L,G,T=N.anch,N.ap,N.ac;for D=1,#L,1 do local K=L[D][1].CFrame;T[D]=CFrame.new(F+(K.Position-F)*s)*K.Rotation;end;workspace:BulkMoveTo(G,T,Enum.BulkMoveMode.FireCFrameChanged);T=N.bones;for F=1,#T,1 do G=T[F];L=G[1].Transform;G[2].Transform=CFrame.new(L.Position*s)*L.Rotation;end;end;if not(O.shown)then O.shown=true;N.copy.Parent=n;end;end;else end;end;end);e(function()pcall(function()Q:UnbindFromRenderStep("FrostHubSeeThrough");end);for F in pairs(R)do g(F);end;pcall(function()n:Destroy();end);end);end;end end)(spilled4.v, spilled6.tbl5, fn43, spilled4.fn14, spilled4.v56, spilled4.tbl16, spilled4.fn58, spilled4.fn12, spilled4.callback)
+spilled7.v62 = (function(callback3, arg, callback4, callback5, callback6, arg2, callback7, callback8, callback9) return function(e)game:GetService("Players");local Q=game:GetService("RunService");pcall(function()Q:UnbindFromRenderStep("FunHubSeeThrough");end);local Q=workspace.CurrentCamera;local s=Q and(Q:FindFirstChild("FunHubSeeThrough"));if s then s:Destroy();end;local function G(T)if not T then return false;end;local O,D,K={"Stealing","steal","stolen","isStealing","IsStealing","IsSteal","issteal","Steal"},ipairs,{T,T.Character};for T,T in D(K)do if T then for D,K in ipairs(O)do D=T:GetAttribute(K);if D~=nil then if D~=false then if D~=0 then if D~=""then return true;end;end;end;end;end;end;end;return false;end;local T,O={enabled=true},{hasTarget=false,targetInst=nil}; callback3 (e,0.25,function()local N= arg .grabTarget;if  callback4 ()then N=nil;else if N and N.Parent then else local D,D,D= callback5 ();local K=D and  callback6 ()or{};local k= arg2 .mode=="priority"and  arg2 .find(K)or nil;if k then else if D then local w,n,c=ipairs,1/0,k;for R,f in w(K)do R= callback7 (f.at,D.Position);if R<n then n,c=R,f;else end;end;k=c;else end;end;N=k and  arg .petModel(k.plot,k.at)or nil;end;end;O.targetInst=N;O.hasTarget=N~=nil;end);do s,Q=game:GetService("Players"),game:GetService("RunService");local N,D,K=s.LocalPlayer,40,8;local s=Color3.fromRGB(150,90,255);local k=Color3.fromRGB(80,170,255);local w;pcall(function()w=gethui and gethui();end);w=w or game:GetService("CoreGui");local n=w:FindFirstChild("FunHubTargetGlow");if n then n:Destroy();end;local n=Instance.new("Highlight");n.Name="FunHubTargetGlow";n.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop;n.Enabled=false;n.Parent=w;e(Q.RenderStepped:Connect(function()local Q,w=O and O.hasTarget and O.targetInst or nil,N.Character and N.Character:FindFirstChild("HumanoidRootPart");if  arg .hidden or  arg .grabTarget or not(Q and Q.Parent and w)or N:GetAttribute("Stealing")==true then if n.Enabled then n.Enabled=false;n.Adornee=nil;end;return;end;local N,c=pcall(Q.GetPivot,Q);if not N then return;end;N=math.clamp(((c.Position-w.Position).Magnitude-K)/(D-K),0,1);if N<=0.01 then if n.Enabled then n.Enabled=false;end;return;end;if n.Adornee~=Q then n.Adornee=Q;end;w=s:Lerp(k,(math.sin(os.clock()*2.4)+1)*0.5);n.FillColor=w;n.OutlineColor=w:Lerp(Color3.new(1,1,1),0.45);n.FillTransparency=1-0.3*N;n.OutlineTransparency=1-N;if not(n.Enabled)then n.Enabled=true;end;end));e(function()pcall(function()n:Destroy();end);end);end;do local N=game:GetService("Players");local Q=game:GetService("RunService");local s,D,K,k,w=N.LocalPlayer,300,8,0.3,0.2;local n=Instance.new("Folder");n.Name="FunHubSeeThrough";local c,R={Script=true,LocalScript=true,ModuleScript=true,Sound=true,ParticleEmitter=true,Beam=true,Trail=true,Fire=true,Smoke=true,Sparkles=true,BillboardGui=true,SurfaceGui=true,ProximityPrompt=true,ClickDetector=true,Animator=true,AnimationController=true,Highlight=true,SelectionBox=true,PointLight=true,SpotLight=true,SurfaceLight=true,ForceField=true},{};local function f(g)local o,archivable={},ipairs;for E,E in archivable( callback8 (g))do if not(E.Archivable)then o[#o+1]=E;E.Archivable=true;end;end;archivable=g.Archivable;g.Archivable=true;local E,u=pcall(g.Clone,g);g.Archivable=archivable;for g,g in ipairs(o)do pcall(function()g.Archivable=false;end);end;return E and u or nil;end;local g,o=setmetatable,{__mode="k"};local tbl17=g({},o);local function g(o)if tbl17[o]==nil then tbl17[o]=# callback8 (o)>400;end;return tbl17[o];end;local function o(instance2)local E=instance2:FindFirstChild("HumanoidRootPart");if not E then return{},0;end;local u,V=pcall(E.GetConnectedParts,E,true);if u then if type(V)~="table"then return{},0;end;else return{},0;end;local u,a,z={},{},0;for _,x in ipairs(V)do if x:IsDescendantOf(instance2)then else if x:IsDescendantOf(n)then else E=x:FindFirstAncestorWhichIsA("Model")or x;E=if E==workspace then x else if E:FindFirstChild("AnimalPodiums")then x else if E:FindFirstChild("PlotSign")then x else if g(E)then x else E;if N:GetPlayerFromCharacter(E)then else if E:FindFirstChildOfClass("Humanoid")then else _=z+1;if not(a[E])then if#u<3 then a[E]=true;u[#u+1]=E;end;end;z=_;end;end;end;end;end;return u,z;end;local function g(num3)local E={};local function u(V)if V:IsA("Model")then if N:GetPlayerFromCharacter(V)then return;end;else return;end;local a,z=pcall(V.GetPivot,V);if not a then return;end;a=z.Position;if(a-num3).Magnitude>12 then return;end;local ok3,z=pcall(V.GetExtentsSize,V);if ok3 then if z.Magnitude>45 then return;elseif z.Magnitude<0.5 then return;end;else return;end;E[V]=a;end;for i,V in ipairs(workspace:GetChildren())do if V~=n and not V:IsA("Terrain")and not V:IsA("Camera")then if V:IsA("Model")then u(V);end;if V:IsA("Folder")or V:IsA("Model")then i=V.Name=="Plots";if i or(V:IsA("Folder"))then for a,a in ipairs(V:GetChildren())do if a:IsA("Model")then if i then for i2,child in ipairs(a:GetChildren())do if child:IsA("Model")then u(child);end;end;else u(a);end;end;end;end;end;end;end;return E;end;local function fn59(E,u,V)local a,z=N:GetPlayerFromCharacter(u),u:FindFirstChild("HumanoidRootPart");if a then if z then if not(G(a))then E.cand=nil;E.candHrp=nil;return nil;end;else E.cand=nil;E.candHrp=nil;return nil;end;else E.cand=nil;E.candHrp=nil;return nil;end;a=E.carry;if a then local G,_=pcall(a.GetPivot,a);if a.Parent then if G then if not((_.Position-z.Position).Magnitude>16)then return a;end;end;end;end;local G,_,x=g(z.Position),E.cand,E.candHrp;if _ and x then a=(z.Position-x).Magnitude;if a>1.5 then local g,x;for b,B in pairs(G)do V=_[b];if V then if b:IsDescendantOf(u)then else local u=(B-V).Magnitude;if u>1 then if math.abs(u-a)<2.5 then local u=(B-z.Position).Magnitude;if g then if u<g then g,x=u,b;else end;else g,x=u,b;end;else end;else end;end;else end;end;E.cand,E.candHrp=G,z.Position;return x;end;for g,u in pairs(G)do if not(_[g])then _[g]=u;end;end;return nil;end;E.cand,E.candHrp=G,z.Position;return nil;end;local function G(g,E)local u,V={},ipairs;for a,a in V( callback8 (g))do if not(a.Archivable)then u[#u+1]=a;a.Archivable=true;end;end;V=g.Archivable;g.Archivable=true;local a,z=pcall(g.Clone,g);g.Archivable=V;for _,_ in ipairs(u)do pcall(function()_.Archivable=false;end);end;if a then if not z then return nil;end;else return nil;end;local _,x={},{};local function b(B,I)local p,y=B:GetChildren(),I:GetChildren();if#p~=#y then return;end;for h=1,#p,1 do B,I=p[h],y[h];if B.ClassName==I.ClassName then if B:IsA("BasePart")then _[#_+1]={B,I};elseif B:IsA("Bone")then x[#x+1]={B,I};end;b(B,I);end;end;end;b(g,z);V=0;if N:GetPlayerFromCharacter(g)then a,u=o(g);for B,I in ipairs(a)do B=f(I);if B then if I:IsA("BasePart")then _[#_+1]={I,B};end;b(I,B);B.Parent=z;end;end;V=u;else end;if E then if E.Parent then if not(E:IsDescendantOf(g))then a=f(E);if a then b(E,a);a.Parent=z;end;end;end;end;if#_==0 then z:Destroy();return nil;end;E=ipairs;for f,f in E( callback8 (z))do if c[f.ClassName]then f:Destroy();elseif f:IsA("JointInstance")then f:Destroy();elseif f:IsA("Constraint")then f:Destroy();elseif f:IsA("NoCollisionConstraint")then f:Destroy();elseif f:IsA("WeldConstraint")then f:Destroy();elseif f:IsA("Humanoid")then f.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;f.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff;f.EvaluateStateMachine=false;end;end;E=g:FindFirstChild("HumanoidRootPart")or g.PrimaryPart;E=if E then if E:IsA("BasePart")then E else _[1][1]else _[1][1];a=nil;for c,c in ipairs(_)do a=if c[1]==E then c[2]else a;end;if a and a.Parent then else E,a=_[1][1],_[1][2];end;a={};for c,f in ipairs(_)do c=f[2];if c.Parent then c.CanCollide=false;c.CanQuery=false;c.CanTouch=false;c.CastShadow=false;c.AssemblyLinearVelocity=Vector3.new(0.0,0.0,0.0);c.Anchored=true;a[#a+1]=f;end;end;u={};for c,c in ipairs(x)do if c[2].Parent then u[#u+1]=c;end;end;local c,f={},{"Head","UpperTorso","Torso","HumanoidRootPart","RootPart","LeftFoot","RightFoot","Left Leg","Right Leg"};for _,x in ipairs(f)do _=g:FindFirstChild(x);if _ then if _:IsA("BasePart")then c[#c+1]=_;end;end;end;if#c==0 then c[1]=E;end;local _=1;pcall(function()_=z:GetScale();end);local x,b={},{};for B,I in ipairs(a)do x[B]=I[2];b[B]=I[2].CFrame;end;local B=3;pcall(function()B=g:GetExtentsSize().Magnitude*0.5;end);f={ext=V,tp=a,copy=z,root=E,anch=a,ap=x,ac=b,links={},bones=u,samples=c,base=_,s=1,rad=B};return f;end;local c={Script=true,LocalScript=true,ModuleScript=true,Sound=true,ParticleEmitter=true,Beam=true,Trail=true,Fire=true,Smoke=true,Sparkles=true,BillboardGui=true,SurfaceGui=true,ProximityPrompt=true,ClickDetector=true,Highlight=true,SelectionBox=true,PointLight=true,SpotLight=true,SurfaceLight=true};local function f(g)local E,u={},ipairs;for V,V in u( callback8 (g))do if not(V.Archivable)then E[#E+1]=V;V.Archivable=true;end;end;u=g.Archivable;g.Archivable=true;local V,a=pcall(g.Clone,g);g.Archivable=u;for z,z in ipairs(E)do pcall(function()z.Archivable=false;end);end;if V then if not a then return nil;end;else return nil;end;local z,_={},{};local function x(b,B)local I,p=b:GetChildren(),B:GetChildren();if#I~=#p then return;end;for y=1,#I,1 do B,b=I[y],p[y];if B.ClassName==b.ClassName then if B:IsA("Animator")then z[#z+1]={B,b,{}};elseif B:IsA("BasePart")then _[#_+1]={B,b};end;x(B,b);end;end;end;x(g,a);u=ipairs;for x,x in u( callback8 (a))do if c[x.ClassName]then x:Destroy();elseif x:IsA("BasePart")then x.CanCollide=false;x.CanQuery=false;x.CanTouch=false;x.CastShadow=false;elseif x:IsA("Humanoid")then x.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;x.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff;end;end;V=g.PrimaryPart or g:FindFirstChildWhichIsA("BasePart",true);if not V then a:Destroy();return nil;end;E=a.PrimaryPart or a:FindFirstChildWhichIsA("BasePart",true);if E then E.Anchored=true;E.AssemblyLinearVelocity=Vector3.new(0.0,0.0,0.0);E.AssemblyAngularVelocity=Vector3.new(0.0,0.0,0.0);end;local c=1;pcall(function()c=a:GetScale();end);local x=3;pcall(function()x=g:GetExtentsSize().Magnitude*0.5;end);local b,B,I,p={V},ipairs,-1/0;for y,y in B( callback8 (g))do if y:IsA("BasePart")then if y.Transparency<1 then if y.Position.Y>I then u=y.Position.Y;I,p=u,y;else end;else end;else end;end;if p then b[2]=p;end;E={rig=true,tp=_,copy=a,root=V,anims=z,samples=b,base=c,s=1,rad=x};return E;end;local function c(g)for E,u in ipairs(g.anims)do E={};if u[1].Parent and u[2].Parent then for g,V in ipairs(u[1]:GetPlayingAnimationTracks())do g=V.Animation;local a=g and g.AnimationId;if a then E[a]=true;local z=u[3][a];if z then else local _,x=pcall(u[2].LoadAnimation,u[2],g);if _ then if x then u[3][a]=x;x:Play(0,V.WeightTarget,V.Speed);z=x;else end;else end;end;if z then if not(z.IsPlaying)then z:Play(0,V.WeightTarget,V.Speed);end;if z.Speed~=V.Speed then z:AdjustSpeed(V.Speed);end;if math.abs(z.WeightTarget-V.WeightTarget)>0.01 then z:AdjustWeight(V.WeightTarget,0);end;if math.abs(z.TimePosition-V.TimePosition)>0.05 then z.TimePosition=V.TimePosition;end;end;end;end;end;for g,V in pairs(u[3])do if not(E[g])then if V.IsPlaying then V:Stop(0);end;end;end;end;end;local function g(E)local u=R[E];if not u then return;end;R[E]=nil;for E,E in ipairs(u.conns)do E:Disconnect();end;if u.data then pcall(function()u.data.copy:Destroy();end);end;end;local function E(u)if R[u]then return;end;local V={src=u,data=nil,dirty=true,dirtyAt=0,shown=false,occ=false,t=0,conns={}};local function a()V.dirty=true;V.dirtyAt=os.clock();end;V.conns[1]=u.DescendantAdded:Connect(function(z)if z:IsA("BasePart")or z:IsA("Accessory")then a();elseif z:IsA("Clothing")then a();elseif z:IsA("Decal")then a();elseif z:IsA("WrapLayer")then a();elseif z:IsA("SpecialMesh")then a();elseif z:IsA("SurfaceAppearance")then a();elseif z:IsA("Bone")then a();end;end);V.conns[2]=u.DescendantRemoving:Connect(function(z)if z:IsA("BasePart")then a();elseif z:IsA("Accessory")then a();elseif z:IsA("Clothing")then a();elseif z:IsA("Bone")then a();end;end);R[u]=V;end;local u=RaycastParams.new();u.FilterType=Enum.RaycastFilterType.Exclude;u.IgnoreWater=true;local function V(a)return a.Transparency>=0.95;end;local a,z,_,x,b={},24,{},{},{};local function B(I,p,y)return((I+4096)*8192+(p+4096))*8192+(y+4096);end;local function I(p)if p:IsA("BasePart")then if p.CanQuery then return false;elseif p.Transparency>=0.95 then return false;end;else return false;end;if p.Size.X+p.Size.Y+p.Size.Z<3 then return false;end;local y=workspace.CurrentCamera;if y then if p:IsDescendantOf(y)then return false;end;end;return true;end;local function p(y)local h,A=y.CFrame,y.Size;local Z,U,d,C=math.abs(h.RightVector.X)*A.X*0.5+math.abs(h.UpVector.X)*A.Y*0.5+math.abs(h.LookVector.X)*A.Z*0.5,math.abs(h.RightVector.Y)*A.X*0.5+math.abs(h.UpVector.Y)*A.Y*0.5+math.abs(h.LookVector.Y)*A.Z*0.5,math.abs(h.RightVector.Z)*A.X*0.5+math.abs(h.UpVector.Z)*A.Y*0.5+math.abs(h.LookVector.Z)*A.Z*0.5,h.Position;local i,H,W,M,J,q=math.floor((C.X-Z)/z),math.floor((C.X+Z)/z),math.floor((C.Y-U)/z),math.floor((C.Y+U)/z),math.floor((C.Z-d)/z),math.floor((C.Z+d)/z);if(H-i+1)*(M-W+1)*(q-J+1)>64 then A=x;A[#A+1]=y;return;end;for A=i,H,1 do for Z=W,M,1 do for d=J,q,1 do h=B(A,Z,d);U=_[h];if U then else U={};_[h]=U;end;U[#U+1]=y;end;end;end;end;local function y()local h={};for A in pairs(b)do if A.Parent then if I(A)then h[#h+1]=A;else b[A]=nil;end;else b[A]=nil;end;end;_,x={},{};for A,A in ipairs(h)do p(A);end;end;local h=false; callback9 (e,workspace,function(L)if L:IsA("BasePart")then if I(L)then if not(b[L])then b[L]=true;if h then p(L);end;end;end;end;end,function()y();h=true;end);local L,b,I,p=os.clock(),0,setmetatable,{__mode="k"};local A=I({},p);local function I(p,Z,U)local d=p.CFrame;local C,i,H=d:PointToObjectSpace(Z),d:VectorToObjectSpace(U),p.Size*0.5;local p,U,d,W,M=C.X,i.X,H.X,0,1;for J=1,3,1 do if J==2 then p,U,d=C.Y,i.Y,H.Y;else if J==3 then p,U,d=C.Z,i.Z,H.Z;else end;end;if math.abs(U)<1.0E-9 then if p<-d then return nil;elseif p>d then return nil;end;else Z,J=(-d-p)/U,(d-p)/U;if Z>J then Z,J=J,Z;else end;W,M=if Z>W then Z else W,if J<M then J else M;if W>M then return nil;end;end;end;if W<=0 then return nil;end;return W;end;local function p(Z,U,d,C)if not h then return nil;end;b+=1;local i=U-Z;U=i.Magnitude;if U>=0.05 then if not(U<1500)then return nil;end;else return nil;end;local H;local function W(M)if A[M]==b then return;end;A[M]=b;if M.Parent then if M.CanQuery then return;elseif M.Transparency>=0.95 then return;end;else return;end;if d and(M:IsDescendantOf(d))then return;elseif C then if M:IsDescendantOf(C)then return;end;end;local b=I(M,Z,i);if b then if b<0.995 then if H then if b<H then H=b;end;else H=b;end;end;end;end;local b=math.max(1,math.ceil(U/(z*0.5)));for I=0,b,1 do local A,d=Z+i*(I/b),_;U=d[B(math.floor(A.X/z),math.floor(A.Y/z),math.floor(A.Z/z))];if U then for z=1,#U,1 do W(U[z]);end;end;end;b=#x;for z=1,b,1 do W(x[z]);end;W=H and Z+i*H or nil;return W;end;local function z(_,x,b)local B=table.clone(a);B[#B+1]=b[1];B[#B+1]=n;for I=1,12,1 do b=x-_;if b.Magnitude<0.05 then break;end;u.FilterDescendantsInstances=B;I=workspace:Raycast(_,b,u);if not I then break;end;if not(V(I.Instance))then return I.Position;end;B[#B+1]=I.Instance;end;return nil;end;local function u(V,_)local x,b,B,I={V.src,s.Character},pcall(V.src.GetBoundingBox,V.src);if b then if not((B.Position-_).Magnitude<1500)then return nil;end;else return nil;end;b,V=I.X*0.35,I.Y*0.4;local A,Z,U={B.Position,B*Vector3.new(0,V,0),B*Vector3.new(0,-V,0),B*Vector3.new(b,0,0),B*Vector3.new(-b,0,0)};for b=1,#A,1 do I,B=z(_,A[b],x),p(_,A[b],x[1],x[2]);I=if B then if I then if(B-_).Magnitude<(I-_).Magnitude then B else I else B else I;if I then V=(I-_).Magnitude;if Z then if V<Z then Z,U=V,I;else end;else Z,U=V,I;end;else end;end;return U;end;local V,z,_={},0;local function x(b)for B in pairs(V)do V[B]=nil;end;table.clear(a);for B,B in ipairs(N:GetPlayers())do if B.Character then a[#a+1]=B.Character;end;end;if T and T.enabled then local T={};for a,B in ipairs(N:GetPlayers())do a=B~=s and B.Character;B=a and(a:FindFirstChild("HumanoidRootPart"));if B then local s=(B.Position-b).Magnitude;if s<=D then T[#T+1]={a,s};end;end;end;table.sort(T,function(s,D)return s[2]<D[2];end);for s=1,math.min(K,#T),1 do V[T[s][1]]=true;end;end;b=O and O.hasTarget and O.targetInst;if b then if b.Parent then if b:IsA("Model")then V[b]=true;end;end;end;b=os.clock();for s in pairs(V)do E(s);local T=R[s];T.seen=b;if T.data then if T.data.ext then if not(T.dirty)then if N:GetPlayerFromCharacter(s)then local D,D=o(s);if D~=T.data.ext then T.dirty=true;T.dirtyAt=b-1;end;end;end;end;end;if N:GetPlayerFromCharacter(s)then local D=fn59(T,s,b);if D~=T.carry then T.carry=D;T.dirty=true;T.dirtyAt=b-1;end;end;end;for s,T in pairs(R)do if s.Parent then if not(V[s])then if b-(T.seen or 0)>2 then g(s);end;end;else g(s);end;end;end;local function s(T)if T.shown then T.shown=false;T.data.copy.Parent=nil;end;end;Q:BindToRenderStep("FunHubSeeThrough",Enum.RenderPriority.Last.Value+1,function()local T=workspace.CurrentCamera;if not T then return;end;if  arg .hidden or  arg .resetting then for F,F in pairs(R)do if F.data then s(F);end;end;return;end;if n.Parent~=T then n.Parent=T;end;local F,D,K=T.CFrame.Position,os.clock(),O and O.hasTarget and O.targetInst or nil;if K~=_ then if _ then if R[_]then T=_;if not(N:GetPlayerFromCharacter(T))then g(_);end;end;end;_,z=K,0;end;if D-z>0.25 then z=D;x(F);end;if h then if D-L>5 then L=D;y();end;end;for L,O in pairs(R)do if O.dirty then if D-O.dirtyAt>0.3 then O.dirty=false;if O.data then pcall(function()O.data.copy:Destroy();end);end;O.data=(N:GetPlayerFromCharacter(L)or not L:FindFirstChildWhichIsA("Animator",true))and G(L,O.carry)or f(L);O.shown=false;O.t=0;end;end;local N=O.data;if N then T=L==_;if N.tp and D-(O.tv or 0)>0.2 then O.tv=D;K=N.tp;for f=1,#K,1 do local o,v62=K[f][1],K[f][2];f=o.Parent and o.Transparency or 1;if v62.Transparency~=f then v62.Transparency=f;end;end;end;if D-O.t>(T and 0.03 or(O.occ and 0.12 or 0.2))then O.t=T and D or D+math.random()*0.04;local T=u(O,F);if T then O.wall=T;O.occ=true;O.clearAt=nil;else O.clearAt=O.clearAt or D;if D-O.clearAt>0.25 then O.occ=false;O.wall=nil;end;end;end;local T=N.root;local D=T.Parent and(T.Position-F).Magnitude or 0;D=if D<1500 then D else 0;local K,f=O.occ and(O.wall-F).Magnitude-k or 0,O.occ;if(if f then K<w else not f)or D<=0 then s(O);else local s=N.s;T=s*(D+N.rad);if s==1 or T>K or T<K*0.5 then s=math.clamp(K*0.85/(D+N.rad),0.01,1);if N.s~=1 and#(N.bones or{})>0 then local T=G(L,O.carry);if T then pcall(function()N.copy:Destroy();end);N=T;O.data=T;O.shown=false;else end;else end;pcall(function()N.copy:ScaleTo(N.base*s);end);N.s=s;else end;if N.rig then local G=L:GetPivot();N.copy:PivotTo(CFrame.new(F+(G.Position-F)*s)*G.Rotation);if not(O.shown)then O.shown=true;N.copy.Parent=n;end;c(N);else local L,G,T=N.anch,N.ap,N.ac;for D=1,#L,1 do local K=L[D][1].CFrame;T[D]=CFrame.new(F+(K.Position-F)*s)*K.Rotation;end;workspace:BulkMoveTo(G,T,Enum.BulkMoveMode.FireCFrameChanged);T=N.bones;for F=1,#T,1 do G=T[F];L=G[1].Transform;G[2].Transform=CFrame.new(L.Position*s)*L.Rotation;end;end;if not(O.shown)then O.shown=true;N.copy.Parent=n;end;end;else end;end;end);e(function()pcall(function()Q:UnbindFromRenderStep("FunHubSeeThrough");end);for F in pairs(R)do g(F);end;pcall(function()n:Destroy();end);end);end;end end)(spilled4.v, spilled6.tbl5, fn43, spilled4.fn14, spilled4.v56, spilled4.tbl16, spilled4.fn58, spilled4.fn12, spilled4.callback)
 spilled4.n83 = bit32.bxor(spilled7.n84, 3665472453)
 spilled6.tbl5.seeThrough = spilled4.fn11(bit32.bxor(spilled4.n82, 20819844), spilled7.v62)
 spilled3.options = { "OG", "Secret", "Godly", "Mythic", "Legendary", "Epic", "Rare", "Uncommon", "Common" }
-spilled4.rarities = spilled6.tbl2.get("frosthub:rarities", {})
+spilled4.rarities = spilled6.tbl2.get("funhub:rarities", {})
 spilled7.v63 = (function(callback3, callback4, callback5, arg, callback6, callback7, arg2, value, callback8, arg3, arg4, callback9, arg5) return function(Q)local s= callback3 (255,50,50);local G= callback3 (255,255,255);local T= callback3 (255,210,60);local O= callback3 (120,190,255);local L,D= callback4 (Q); callback5 (Q,0.4,function()local N,e,Q,K={},math.max(28-# arg :GetPlayers(),8), callback6 (),select(3, callback7 ());local function k(w)local n= arg2 .mode=="priority"and w.name== arg2 .name;return n;end;if K then table.sort(Q,function(w,n)return(w.holder.Position-K.Position).Magnitude<(n.holder.Position-K.Position).Magnitude;end);end;for K,w in ipairs(Q)do if k(w)then table.insert(Q,1,table.remove(Q,K));break;end;end;local K,w=ipairs,0;for n,c in K(Q)do if  value (c)then w,N[c.holder]=w+1,true;n=L[c.holder];if n then else local Q,K= callback8 (c.holder,"", arg3 .white,14,1);Q.Size=UDim2.fromOffset(220* arg4 .esp,60* arg4 .esp);K.RichText=true;n={Q,K, callback9 (nil,O,O,0.85)};L[c.holder]=n;end;local Q=(c.mutation~=""and"<font color=\"rgb(255,200,80)\">"..c.mutation.."</font>\10"or"")..c.name.."\10<font color=\"rgb(130,255,140)\">"..c.money.."</font>";if n.words~=Q then n.words,n[2].Text=Q,Q;end;if w>e then n[3].Enabled=false;else Q=n[3].Adornee;if(if Q then Q.Parent~=c.plot else not Q)or Q.Name~=c.name then Q= arg5 .petModel(c.plot,c.holder.Position);n[3].Adornee=Q;else end;n[3].Enabled=Q~=nil;local F=k(c)and s or c.rarity:find("secret")and G or c.rarity=="og"and T or O;n[3].FillColor,n[3].OutlineColor,n[3].FillTransparency,n[3].OutlineTransparency=F,F,k(c)and 0.6 or 0.85,0.15;end;else end;end;for F in pairs(L)do if not(N[F])then D(F);end;end;end);end end)(spilled4.color, spilled4.fn18, spilled4.v, spilled4.Players, spilled4.v61, spilled4.fn14, spilled4.tbl16, (function(arg) return function(F)if next( arg )==nil then return true;end;if F.rarity=="uncommon"then local N= arg .Uncommon;return N==true;end;local N=pairs;for e in N( arg )do if F.rarity:find(e:lower(),1,true)then return true;end;end;return false;end end)(spilled4.rarities), spilled4.v3, spilled6.theme, spilled6.tbl3, spilled4.v4, spilled6.tbl5)
 spilled3.v57 = spilled4.fn11(bit32.bxor(spilled7.n79__2, 20819844), spilled7.v63)
 
@@ -4175,7 +4175,7 @@ function spilled.fn61_14()
 		end
 
 		for _, v67 in arrayIterator(list6) do
-			if v67.FrostHubction and table.find(debug.getconstants(v67.FrostHubction), "PaintballHitted") then
+			if v67.Function and table.find(debug.getconstants(v67.Function), "PaintballHitted") then
 				spilled6.tbl5.useItem = child
 				return child
 			end
@@ -4305,7 +4305,7 @@ spilled3.v66 = spilled4.fn11(bit32.bxor(spilled4.n85, 3256008202), function(call
 	end))
 end)
 
-spilled6.tbl5.hideItems = spilled6.tbl2.get("frosthub:hideItems", { "Flying Carpet" })
+spilled6.tbl5.hideItems = spilled6.tbl2.get("funhub:hideItems", { "Flying Carpet" })
 spilled7.v69 = (function(arg, arg2, arg3, arg4, arg5, instance2, arg6, arg7, callback3, player) return function(N)local function e(Q)if Q==not  arg .hidden then return;end; arg .hidden=not Q; arg2 .Enabled, arg3 .gui.Enabled, arg4 .gui.Enabled, arg5 .toastGui.Enabled=Q,Q,Q,Q; instance2 .Parent=Q and  spilled4.instance or nil;if  spilled4.fn19 then  spilled4.fn19 ();end;if  arg6 .get("on:Console Look",false)then if  arg7 .alive then  arg .console.set(Q);end;end;end;N(function()e(true);end); callback3 (N,0.05,function()local L,N= player .Character and  player .Character:FindFirstChildOfClass("Tool"),ipairs;local Q,s=L and  arg .hideItems or{},false;for G,G in N(Q)do s=s or L.Name:lower()==G:lower();end;if s~=( arg .hidden or false)then e(not s);end;end);end end)(spilled6.tbl5, spilled4.ScreenGui, spilled4.tbl4, spilled4.panels, spilled6.tbl3, spilled4.ScreenGui2, spilled6.tbl2, spilled6.tbl, spilled4.v, spilled6.localPlayer)
 spilled7.n87 = spilled4.n83 + 1041145334
 spilled6.tbl5.hideGui = spilled4.fn11(spilled7.n87 % 4294967296 - spilled7.n87 % 4294967296 % 1, spilled7.v69)
@@ -4370,7 +4370,7 @@ spilled6.tbl5.logger = spilled4.fn11(bit32.bxor(spilled4.n86, 20819844), functio
 			str2 = ""
 		end
 
-		kick("FrostHub Logger Protector: " .. arg .. str2)
+		kick("FunHub Logger Protector: " .. arg .. str2)
 
 		task.delay(1, function()
 			pcall(function()
@@ -4443,9 +4443,9 @@ spilled6.tbl5.logger = spilled4.fn11(bit32.bxor(spilled4.n86, 20819844), functio
 	return
 end)
 
-spilled6.tbl5.console = { style = spilled6.tbl2.get("frosthub:console", "PlayStation") }
+spilled6.tbl5.console = { style = spilled6.tbl2.get("funhub:console", "PlayStation") }
 spilled7.console = spilled6.tbl5.console
-spilled7.v70 = (function(callback3, callback4, arg, arg2, callback5, arg3, arg4, arg5, arg6, callback6, player, callback7, callback8, callback9) return function(n)local c=game:GetService("StarterGui");local R,f,g,o=game:GetService("ProximityPromptService"),{ButtonA="ButtonCross",ButtonB="ButtonCircle",ButtonX="ButtonSquare",ButtonY="ButtonTriangle",ButtonStart="ButtonOptions",ButtonSelect="ButtonTouchpad"},{ButtonL1="ButtonLB",ButtonL2="ButtonLT",ButtonL3="ButtonLS",ButtonR1="ButtonRB",ButtonR2="ButtonRT",ButtonR3="ButtonRS"},{};o.ButtonX={"square", callback3 (224,134,187)};o.ButtonA={"cross", callback3 (124,178,232)};o.ButtonB={"circle", callback3 (255,102,102)};o.ButtonY={"triangle", callback3 (64,226,160)};local tbl17={};tbl17.ButtonX={"X", callback3 (51,133,222)};tbl17.ButtonA={"A", callback3 (107,190,69)};tbl17.ButtonB={"B", callback3 (226,61,52)};tbl17.ButtonY={"Y", callback3 (240,196,28)};local E=Vector2.new(0.5,0.5);local u=UDim2.fromScale(0.5,0.5);local V,a,z,_,x=n( callback4 ("ScreenGui",{Name="FrostHub_Console",ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=2147483647}, spilled4.instance )),{},{},setmetatable,{__mode="k"};local Q,b=_({},x),{};local function _(x) arg .own[x]=true;return x;end;local x=true;local B= callback4 ("Frame",{Size=UDim2.fromOffset(22,22),AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3= arg2 .white,BorderSizePixel=0},V); callback5 (B,UDim.new(1,0)); callback4 ("UIStroke",{Color= callback3 (0,0,0),Transparency=0.7,Thickness=1.5},B);local G= callback4 ("UIScale",{},B);n(function() arg3 .MouseIconEnabled=true;end);n( arg4 .RenderStepped:Connect(function() arg3 .MouseIconEnabled=false;local I= arg5 .mobile;B.Visible=if I then not I else  arg3 .MouseBehavior==Enum.MouseBehavior.Default;I= arg3 :GetMouseLocation();B.Position=UDim2.fromOffset(I.X,I.Y);G.Scale= arg3 :IsMouseButtonPressed( arg6 )and 0.8 or 1;end));local G= callback4 ("Frame",{Size=UDim2.fromOffset(350,36),Position= arg5 .spot(UDim2.new(1,-415,0,10)),BackgroundTransparency=1},V); callback4 ("UIScale",{Scale= arg5 .size},G);local function B(I,p)local y={Size=UDim2.new(0.5,0,1,0),Position=UDim2.fromScale(I,0),BackgroundTransparency=1,Font=Enum.Font.SourceSans,TextSize=36,TextColor3= callback3 (255,255,255),Text="",TextStrokeColor3= callback3 (104,104,104),TextStrokeTransparency=0,TextXAlignment=p,ClipsDescendants=true};return  callback4 ("TextLabel",y,G);end;local G=B(0,Enum.TextXAlignment.Left);local I=B(0.5,Enum.TextXAlignment.Right);local B=c:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList);n(function()c:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,B);end); callback6 (n,0.25,function()local B= player :FindFirstChild("leaderstats");local p=B and(B:FindFirstChildWhichIsA("ValueBase"));G.Text,I.Text=p and" "..p.Name..":"or"",p and tostring(p.Value)or"";p=Enum.CoreGuiType.PlayerList;if c:GetCoreGuiEnabled(p)then c:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,false);end;end);local function G(c)local B=z[c];z[c]=nil;if not B then return;end;local c,I=ipairs,B.bag;for B,B in c(I)do  callback7 (B);end;end;local function c(B,I)if B.Adornee~=I.Parent and B.Parent~=I.Parent then return false;elseif B:IsDescendantOf(V)then return false;end;local p,y=I.ActionText:lower(),ipairs;for I,I in y( callback8 (B))do if I:IsA("TextLabel")or I:IsA("TextButton")then if I.Text:lower()==p then return true;elseif(I.ContentText or""):lower()==p then return true;end;end;end;return false;end;local function L(B)local function I(p)if b[p]then return;elseif p.Parent then if not(c(p,B))then return;end;else return;end;local c,y,h={},p.Enabled,p:GetPropertyChangedSignal("Enabled");local function A()if x then if p.Enabled then p.Enabled=false;end;end;end; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (c,0,y,h:Connect(A));b[p]=c;p.Enabled=false;end;for c in pairs(Q)do I(c);end;for c,c in ipairs(B.Parent and B.Parent:GetChildren()or{})do if c:IsA("BillboardGui")then I(c);end;end;end;local function c(B,I,p)local y=p and o[I];if not y then p=tbl17[I]; callback4 ("TextLabel",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=p and 20 or 13,Text=p and p[1]or I:gsub("Button",""),TextColor3=p and p[2]or  callback3 (255,255,255)},B);return;end;local o,v70=y[1],y[2];local function p(y,h,A,Z) callback5 ( callback4 ("Frame",{Size=UDim2.fromOffset(y,3),AnchorPoint=E,Position=UDim2.new(0.5,A,0.5,Z),Rotation=h,BackgroundColor3=v70,BorderSizePixel=0},B),UDim.new(1,0));end;if o=="cross"then p(18,45,0,0);p(18,-45,0,0);elseif o=="triangle"then p(17,0,0,6);p(17,60,4,-1);p(17,-60,-4,-1);else I= callback4 ("Frame",{Size=UDim2.fromOffset(15,15),AnchorPoint=E,Position=u,BackgroundTransparency=1},B);if o=="circle"then  callback5 (I,UDim.new(1,0));end; callback4 ("UIStroke",{Thickness=3,Color=v70},I);end;end;local function o(prompt)G(prompt);local B={};local I=prompt.GamepadKeyCode.Name;local p= arg .console.style=="PlayStation";z[prompt]={bag=B};local y= callback4 ("BillboardGui",{Name="Prompt",Adornee=prompt.Parent,Size=UDim2.fromOffset(72,72),AlwaysOnTop=true,Active=true},V);B[1]=y;local V= callback4 ("Frame",{Size=UDim2.fromScale(0,1),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.fromScale(0.5,0),AutomaticSize=Enum.AutomaticSize.X,BackgroundColor3= callback3 (18,18,18),BackgroundTransparency=1,BorderSizePixel=0},y); callback5 (V,UDim.new(0,8));local h= callback4 ("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,SortOrder=Enum.SortOrder.LayoutOrder},V);local A= callback4 ("UIPadding",{},V);local Z= callback4 ("Frame",{Size=UDim2.fromScale(1,1),SizeConstraint=Enum.SizeConstraint.RelativeYY,BackgroundTransparency=1,LayoutOrder=1},V);local U= callback4 ("Frame",{Size=UDim2.fromScale(1,1),AnchorPoint=E,Position=u,BackgroundTransparency=1},Z);local d= callback4 ("UIScale",{},U);Z= callback4 ("Frame",{Size=UDim2.fromOffset(48,48),AnchorPoint=E,Position=u,BackgroundColor3= callback3 (163,162,165),BackgroundTransparency=1,BorderSizePixel=0},U); callback5 (Z,UDim.new(1,0));local T= callback4 ("ImageLabel",{Name="Icon",Size=UDim2.fromOffset(24,24),AnchorPoint=E,Position=u,BackgroundTransparency=1,ImageTransparency=1,Image="rbxasset://textures/ui/Controls/"..(p and"PlayStationController/"or"XboxController/")..((p and f or g)[I]or I).."@2x.png"},U);task.delay(0.5,function()if T.Parent then if T.IsLoaded then return;end;else return;end;T.Visible=false;c( callback4 ("Frame",{Name="Drawn",Size=UDim2.fromOffset(24,24),AnchorPoint=E,Position=u,BackgroundTransparency=1},U),I,p);end);local c= callback4 ("Frame",{Size=UDim2.fromScale(0,1),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,LayoutOrder=2},V);local function f(g,I)local p={Size=UDim2.fromScale(0,1),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=g,TextColor3=I,TextTransparency=1,TextXAlignment=Enum.TextXAlignment.Left};return  callback4 ("TextLabel",p,c);end;local c=f(19, callback3 (255,255,255));local g=f(14, callback3 (179,179,179));local function N()local I=prompt.ActionText~=""and prompt.ObjectText~="";c.Text,g.Text=prompt.ActionText,prompt.ObjectText;L(prompt);c.Position,g.Position=UDim2.fromOffset(0,I and 9 or 0),UDim2.fromOffset(0,I and-10 or 0);local I,p=UDim.new,prompt.ObjectText~=""and 15 or prompt.ActionText~=""and 24;A.PaddingRight=I(0,p or 0);task.spawn(function()for I=1,2,1 do  arg4 .RenderStepped:Wait();end;if not(y.Parent)then return;end;local I=math.max(72,V.AbsoluteSize.X);y.Size=UDim2.fromOffset(I,72);y.SizeOffset=Vector2.new(prompt.UIOffset.X/I,prompt.UIOffset.Y/72);end);end;N();f={"ActionText","ObjectText"};for I,I in ipairs(f)do B[#B+1]=prompt:GetPropertyChangedSignal(I):Connect(N);end;local I,p,A= callback4 ("NumberValue",{},y),{};N= callback4 ("Frame",{Name="Ring",Size=UDim2.fromOffset(58,58),AnchorPoint=E,Position=u,BackgroundTransparency=1},U);for E=1,2,1 do f= callback4 ("Frame",{Size=UDim2.fromScale(0.5,1),Position=UDim2.fromScale((E-1)*0.5,0),BackgroundTransparency=1,ClipsDescendants=true,Visible=false},N);local N,u,U= callback4 ("ImageLabel",{Size=UDim2.fromScale(2,1),Position=UDim2.fromScale(1-E,0),BackgroundTransparency=1,Image="rbxasset://textures/ui/Controls/RadialFill.png"},f),{},{Rotation=E==1 and 180 or 0,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.4999,0),NumberSequenceKeypoint.new(0.5,1),NumberSequenceKeypoint.new(1,1)})}; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (u,0,f, callback4 ("UIGradient",U,N));p[E]=u;end;B[#B+1]=I:GetPropertyChangedSignal("Value"):Connect(function()local F=math.clamp(I.Value*360,0,360);p[1][1].Visible,p[2][1].Visible=I.Value>0.5,I.Value>0.01;p[1][2].Rotation,p[2][2].Rotation=math.clamp(F,180,360),math.clamp(F,0,180);end);local function F(N)local E,u= arg5 .fade,{};u.Scale=N and 1.33 or 1;E(d,0.2,u);E,u= arg5 .fade,{};u.BackgroundTransparency=N and 1 or 0.2;E(V,0.2,u);E,u= arg5 .fade,{};u.TextTransparency=N and 1 or 0;E(c,0.2,u);E,u= arg5 .fade,{};u.TextTransparency=N and 1 or 0;E(g,0.2,u);u,E= arg5 .fade,{};E.Padding=UDim.new(N and-0.25 or 0,0);u(h,0.2,E);end;if prompt.HoldDuration>0 then B[#B+1]=prompt.PromptButtonHoldBegan:Connect(_(function()F(true);A=game:GetService("TweenService"):Create(I,TweenInfo.new(prompt.HoldDuration,Enum.EasingStyle.Linear),{Value=1});A:Play();end));B[#B+1]=prompt.PromptButtonHoldEnded:Connect(_(function()if A then A:Cancel();end;F(false); arg5 .fade(I,0.5,{Value=0});end));else B[#B+1]=prompt.Triggered:Connect(_(function()F(true);end));B[#B+1]=prompt.TriggerEnded:Connect(_(function()F(false);end));end;if prompt.ClickablePrompt or  arg5 .mobile then f= callback4 ("TextButton",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,Text="",ZIndex=10},y);local function N()prompt:InputHoldBegin();end;f.MouseButton1Down:Connect(N);local function N()prompt:InputHoldEnd();end;f.MouseButton1Up:Connect(N);end;F(false); arg5 .fade(Z,0.06,{BackgroundTransparency=0.5}); arg5 .fade(T,0.06,{ImageTransparency=0});task.spawn(function()for F=1,40,1 do local N=z[prompt];if N then if N.bag~=B then return;end;else return;end;if F<6 then L(prompt);elseif F%5==0 then L(prompt);end; arg4 .RenderStepped:Wait();end;end);end;local function F(L)if x then if L:IsA("ProximityPrompt")then if a[L]==nil then a[L]=L.Style;L.Style=Enum.ProximityPromptStyle.Custom;end;end;end;end;n(function()x, arg .console.redraw=false,nil;local L={};for N in pairs(z)do L[#L+1]=N;end;for N,N in ipairs(L)do G(N);end;for L,N in pairs(a)do L.Style=N;end;for L,N in pairs(b)do N[2]:Disconnect();if L.Parent then L.Enabled=N[1];end;end;end);local function L()local N={};for e in pairs(z)do N[#N+1]=e;end;for e,e in ipairs(N)do o(e);end;end; arg .console.redraw=L;n(R.PromptShown:Connect(function(L)F(L);o(L);end));n(R.PromptHidden:Connect(G));local function L(N)if N:IsA("BillboardGui")then Q[N]=true;end;end; callback9 (n, player .PlayerGui,L); callback6 (n,0.5,function()for L in pairs(table.clone(z))do if L.Enabled then local N=workspace;if not(L:IsDescendantOf(N))then G(L);end;else G(L);end;end;for L,N in pairs(b)do if not(L.Parent)then N[2]:Disconnect();b[L]=nil;end;end;for L in pairs(a)do if not(L.Parent)then a[L]=nil;end;end;end); callback9 (n,workspace,F);end end)(spilled4.color, spilled6.fn, spilled6.tbl5, spilled6.theme, spilled6.fn3, spilled4.UserInputService, spilled4.RunService, spilled6.tbl3, spilled4.mouseButton1, spilled4.v, spilled6.localPlayer, spilled4.fn10, spilled4.fn12, spilled4.callback)
+spilled7.v70 = (function(callback3, callback4, arg, arg2, callback5, arg3, arg4, arg5, arg6, callback6, player, callback7, callback8, callback9) return function(n)local c=game:GetService("StarterGui");local R,f,g,o=game:GetService("ProximityPromptService"),{ButtonA="ButtonCross",ButtonB="ButtonCircle",ButtonX="ButtonSquare",ButtonY="ButtonTriangle",ButtonStart="ButtonOptions",ButtonSelect="ButtonTouchpad"},{ButtonL1="ButtonLB",ButtonL2="ButtonLT",ButtonL3="ButtonLS",ButtonR1="ButtonRB",ButtonR2="ButtonRT",ButtonR3="ButtonRS"},{};o.ButtonX={"square", callback3 (224,134,187)};o.ButtonA={"cross", callback3 (124,178,232)};o.ButtonB={"circle", callback3 (255,102,102)};o.ButtonY={"triangle", callback3 (64,226,160)};local tbl17={};tbl17.ButtonX={"X", callback3 (51,133,222)};tbl17.ButtonA={"A", callback3 (107,190,69)};tbl17.ButtonB={"B", callback3 (226,61,52)};tbl17.ButtonY={"Y", callback3 (240,196,28)};local E=Vector2.new(0.5,0.5);local u=UDim2.fromScale(0.5,0.5);local V,a,z,_,x=n( callback4 ("ScreenGui",{Name="FunHub_Console",ResetOnSpawn=false,IgnoreGuiInset=true,DisplayOrder=2147483647}, spilled4.instance )),{},{},setmetatable,{__mode="k"};local Q,b=_({},x),{};local function _(x) arg .own[x]=true;return x;end;local x=true;local B= callback4 ("Frame",{Size=UDim2.fromOffset(22,22),AnchorPoint=Vector2.new(0.5,0.5),BackgroundColor3= arg2 .white,BorderSizePixel=0},V); callback5 (B,UDim.new(1,0)); callback4 ("UIStroke",{Color= callback3 (0,0,0),Transparency=0.7,Thickness=1.5},B);local G= callback4 ("UIScale",{},B);n(function() arg3 .MouseIconEnabled=true;end);n( arg4 .RenderStepped:Connect(function() arg3 .MouseIconEnabled=false;local I= arg5 .mobile;B.Visible=if I then not I else  arg3 .MouseBehavior==Enum.MouseBehavior.Default;I= arg3 :GetMouseLocation();B.Position=UDim2.fromOffset(I.X,I.Y);G.Scale= arg3 :IsMouseButtonPressed( arg6 )and 0.8 or 1;end));local G= callback4 ("Frame",{Size=UDim2.fromOffset(350,36),Position= arg5 .spot(UDim2.new(1,-415,0,10)),BackgroundTransparency=1},V); callback4 ("UIScale",{Scale= arg5 .size},G);local function B(I,p)local y={Size=UDim2.new(0.5,0,1,0),Position=UDim2.fromScale(I,0),BackgroundTransparency=1,Font=Enum.Font.SourceSans,TextSize=36,TextColor3= callback3 (255,255,255),Text="",TextStrokeColor3= callback3 (104,104,104),TextStrokeTransparency=0,TextXAlignment=p,ClipsDescendants=true};return  callback4 ("TextLabel",y,G);end;local G=B(0,Enum.TextXAlignment.Left);local I=B(0.5,Enum.TextXAlignment.Right);local B=c:GetCoreGuiEnabled(Enum.CoreGuiType.PlayerList);n(function()c:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,B);end); callback6 (n,0.25,function()local B= player :FindFirstChild("leaderstats");local p=B and(B:FindFirstChildWhichIsA("ValueBase"));G.Text,I.Text=p and" "..p.Name..":"or"",p and tostring(p.Value)or"";p=Enum.CoreGuiType.PlayerList;if c:GetCoreGuiEnabled(p)then c:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList,false);end;end);local function G(c)local B=z[c];z[c]=nil;if not B then return;end;local c,I=ipairs,B.bag;for B,B in c(I)do  callback7 (B);end;end;local function c(B,I)if B.Adornee~=I.Parent and B.Parent~=I.Parent then return false;elseif B:IsDescendantOf(V)then return false;end;local p,y=I.ActionText:lower(),ipairs;for I,I in y( callback8 (B))do if I:IsA("TextLabel")or I:IsA("TextButton")then if I.Text:lower()==p then return true;elseif(I.ContentText or""):lower()==p then return true;end;end;end;return false;end;local function L(B)local function I(p)if b[p]then return;elseif p.Parent then if not(c(p,B))then return;end;else return;end;local c,y,h={},p.Enabled,p:GetPropertyChangedSignal("Enabled");local function A()if x then if p.Enabled then p.Enabled=false;end;end;end; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (c,0,y,h:Connect(A));b[p]=c;p.Enabled=false;end;for c in pairs(Q)do I(c);end;for c,c in ipairs(B.Parent and B.Parent:GetChildren()or{})do if c:IsA("BillboardGui")then I(c);end;end;end;local function c(B,I,p)local y=p and o[I];if not y then p=tbl17[I]; callback4 ("TextLabel",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=p and 20 or 13,Text=p and p[1]or I:gsub("Button",""),TextColor3=p and p[2]or  callback3 (255,255,255)},B);return;end;local o,v70=y[1],y[2];local function p(y,h,A,Z) callback5 ( callback4 ("Frame",{Size=UDim2.fromOffset(y,3),AnchorPoint=E,Position=UDim2.new(0.5,A,0.5,Z),Rotation=h,BackgroundColor3=v70,BorderSizePixel=0},B),UDim.new(1,0));end;if o=="cross"then p(18,45,0,0);p(18,-45,0,0);elseif o=="triangle"then p(17,0,0,6);p(17,60,4,-1);p(17,-60,-4,-1);else I= callback4 ("Frame",{Size=UDim2.fromOffset(15,15),AnchorPoint=E,Position=u,BackgroundTransparency=1},B);if o=="circle"then  callback5 (I,UDim.new(1,0));end; callback4 ("UIStroke",{Thickness=3,Color=v70},I);end;end;local function o(prompt)G(prompt);local B={};local I=prompt.GamepadKeyCode.Name;local p= arg .console.style=="PlayStation";z[prompt]={bag=B};local y= callback4 ("BillboardGui",{Name="Prompt",Adornee=prompt.Parent,Size=UDim2.fromOffset(72,72),AlwaysOnTop=true,Active=true},V);B[1]=y;local V= callback4 ("Frame",{Size=UDim2.fromScale(0,1),AnchorPoint=Vector2.new(0.5,0),Position=UDim2.fromScale(0.5,0),AutomaticSize=Enum.AutomaticSize.X,BackgroundColor3= callback3 (18,18,18),BackgroundTransparency=1,BorderSizePixel=0},y); callback5 (V,UDim.new(0,8));local h= callback4 ("UIListLayout",{FillDirection=Enum.FillDirection.Horizontal,SortOrder=Enum.SortOrder.LayoutOrder},V);local A= callback4 ("UIPadding",{},V);local Z= callback4 ("Frame",{Size=UDim2.fromScale(1,1),SizeConstraint=Enum.SizeConstraint.RelativeYY,BackgroundTransparency=1,LayoutOrder=1},V);local U= callback4 ("Frame",{Size=UDim2.fromScale(1,1),AnchorPoint=E,Position=u,BackgroundTransparency=1},Z);local d= callback4 ("UIScale",{},U);Z= callback4 ("Frame",{Size=UDim2.fromOffset(48,48),AnchorPoint=E,Position=u,BackgroundColor3= callback3 (163,162,165),BackgroundTransparency=1,BorderSizePixel=0},U); callback5 (Z,UDim.new(1,0));local T= callback4 ("ImageLabel",{Name="Icon",Size=UDim2.fromOffset(24,24),AnchorPoint=E,Position=u,BackgroundTransparency=1,ImageTransparency=1,Image="rbxasset://textures/ui/Controls/"..(p and"PlayStationController/"or"XboxController/")..((p and f or g)[I]or I).."@2x.png"},U);task.delay(0.5,function()if T.Parent then if T.IsLoaded then return;end;else return;end;T.Visible=false;c( callback4 ("Frame",{Name="Drawn",Size=UDim2.fromOffset(24,24),AnchorPoint=E,Position=u,BackgroundTransparency=1},U),I,p);end);local c= callback4 ("Frame",{Size=UDim2.fromScale(0,1),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,LayoutOrder=2},V);local function f(g,I)local p={Size=UDim2.fromScale(0,1),AutomaticSize=Enum.AutomaticSize.X,BackgroundTransparency=1,Font=Enum.Font.GothamMedium,TextSize=g,TextColor3=I,TextTransparency=1,TextXAlignment=Enum.TextXAlignment.Left};return  callback4 ("TextLabel",p,c);end;local c=f(19, callback3 (255,255,255));local g=f(14, callback3 (179,179,179));local function N()local I=prompt.ActionText~=""and prompt.ObjectText~="";c.Text,g.Text=prompt.ActionText,prompt.ObjectText;L(prompt);c.Position,g.Position=UDim2.fromOffset(0,I and 9 or 0),UDim2.fromOffset(0,I and-10 or 0);local I,p=UDim.new,prompt.ObjectText~=""and 15 or prompt.ActionText~=""and 24;A.PaddingRight=I(0,p or 0);task.spawn(function()for I=1,2,1 do  arg4 .RenderStepped:Wait();end;if not(y.Parent)then return;end;local I=math.max(72,V.AbsoluteSize.X);y.Size=UDim2.fromOffset(I,72);y.SizeOffset=Vector2.new(prompt.UIOffset.X/I,prompt.UIOffset.Y/72);end);end;N();f={"ActionText","ObjectText"};for I,I in ipairs(f)do B[#B+1]=prompt:GetPropertyChangedSignal(I):Connect(N);end;local I,p,A= callback4 ("NumberValue",{},y),{};N= callback4 ("Frame",{Name="Ring",Size=UDim2.fromOffset(58,58),AnchorPoint=E,Position=u,BackgroundTransparency=1},U);for E=1,2,1 do f= callback4 ("Frame",{Size=UDim2.fromScale(0.5,1),Position=UDim2.fromScale((E-1)*0.5,0),BackgroundTransparency=1,ClipsDescendants=true,Visible=false},N);local N,u,U= callback4 ("ImageLabel",{Size=UDim2.fromScale(2,1),Position=UDim2.fromScale(1-E,0),BackgroundTransparency=1,Image="rbxasset://textures/ui/Controls/RadialFill.png"},f),{},{Rotation=E==1 and 180 or 0,Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0),NumberSequenceKeypoint.new(0.4999,0),NumberSequenceKeypoint.new(0.5,1),NumberSequenceKeypoint.new(1,1)})}; (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (u,0,f, callback4 ("UIGradient",U,N));p[E]=u;end;B[#B+1]=I:GetPropertyChangedSignal("Value"):Connect(function()local F=math.clamp(I.Value*360,0,360);p[1][1].Visible,p[2][1].Visible=I.Value>0.5,I.Value>0.01;p[1][2].Rotation,p[2][2].Rotation=math.clamp(F,180,360),math.clamp(F,0,180);end);local function F(N)local E,u= arg5 .fade,{};u.Scale=N and 1.33 or 1;E(d,0.2,u);E,u= arg5 .fade,{};u.BackgroundTransparency=N and 1 or 0.2;E(V,0.2,u);E,u= arg5 .fade,{};u.TextTransparency=N and 1 or 0;E(c,0.2,u);E,u= arg5 .fade,{};u.TextTransparency=N and 1 or 0;E(g,0.2,u);u,E= arg5 .fade,{};E.Padding=UDim.new(N and-0.25 or 0,0);u(h,0.2,E);end;if prompt.HoldDuration>0 then B[#B+1]=prompt.PromptButtonHoldBegan:Connect(_(function()F(true);A=game:GetService("TweenService"):Create(I,TweenInfo.new(prompt.HoldDuration,Enum.EasingStyle.Linear),{Value=1});A:Play();end));B[#B+1]=prompt.PromptButtonHoldEnded:Connect(_(function()if A then A:Cancel();end;F(false); arg5 .fade(I,0.5,{Value=0});end));else B[#B+1]=prompt.Triggered:Connect(_(function()F(true);end));B[#B+1]=prompt.TriggerEnded:Connect(_(function()F(false);end));end;if prompt.ClickablePrompt or  arg5 .mobile then f= callback4 ("TextButton",{Size=UDim2.fromScale(1,1),BackgroundTransparency=1,Text="",ZIndex=10},y);local function N()prompt:InputHoldBegin();end;f.MouseButton1Down:Connect(N);local function N()prompt:InputHoldEnd();end;f.MouseButton1Up:Connect(N);end;F(false); arg5 .fade(Z,0.06,{BackgroundTransparency=0.5}); arg5 .fade(T,0.06,{ImageTransparency=0});task.spawn(function()for F=1,40,1 do local N=z[prompt];if N then if N.bag~=B then return;end;else return;end;if F<6 then L(prompt);elseif F%5==0 then L(prompt);end; arg4 .RenderStepped:Wait();end;end);end;local function F(L)if x then if L:IsA("ProximityPrompt")then if a[L]==nil then a[L]=L.Style;L.Style=Enum.ProximityPromptStyle.Custom;end;end;end;end;n(function()x, arg .console.redraw=false,nil;local L={};for N in pairs(z)do L[#L+1]=N;end;for N,N in ipairs(L)do G(N);end;for L,N in pairs(a)do L.Style=N;end;for L,N in pairs(b)do N[2]:Disconnect();if L.Parent then L.Enabled=N[1];end;end;end);local function L()local N={};for e in pairs(z)do N[#N+1]=e;end;for e,e in ipairs(N)do o(e);end;end; arg .console.redraw=L;n(R.PromptShown:Connect(function(L)F(L);o(L);end));n(R.PromptHidden:Connect(G));local function L(N)if N:IsA("BillboardGui")then Q[N]=true;end;end; callback9 (n, player .PlayerGui,L); callback6 (n,0.5,function()for L in pairs(table.clone(z))do if L.Enabled then local N=workspace;if not(L:IsDescendantOf(N))then G(L);end;else G(L);end;end;for L,N in pairs(b)do if not(L.Parent)then N[2]:Disconnect();b[L]=nil;end;end;for L in pairs(a)do if not(L.Parent)then a[L]=nil;end;end;end); callback9 (n,workspace,F);end end)(spilled4.color, spilled6.fn, spilled6.tbl5, spilled6.theme, spilled6.fn3, spilled4.UserInputService, spilled4.RunService, spilled6.tbl3, spilled4.mouseButton1, spilled4.v, spilled6.localPlayer, spilled4.fn10, spilled4.fn12, spilled4.callback)
 spilled7.console.set = spilled4.fn11(bit32.bxor(spilled4.n85, 3256008202), spilled7.v70)
 function spilled.fn63_16(F,...)local L={...};for N,N in ipairs(L)do F=F and(F:FindFirstChild(N));end;return F;end
 spilled7.v71 = (function(callback3, callback4, value, value_2, callback5, callback6, player, callback7, value_3) return function(s)local G,T,O,D={},{},{};local function K(k)local w=G[k];G[k]=nil;for n,n in ipairs(w.pieces)do n:Destroy();end;k.BackgroundColor3,k.Active=w.color,w.active;if k:IsA("GuiButton")then k.AutoButtonColor=w.auto;end;if w.label then w.label.Text,w.label.TextColor3=w.text,w.ink;end;end;s(function()for k in pairs(table.clone(G))do pcall(K,k);end;for k,w in pairs(T)do pcall(function()k.Text,k.TextColor3=w[1],w[2];end);end;for k in pairs(O)do k.Visible=true;end;if D then D:Destroy();end;end);local function k(w,n,c,R)local f={AnchorPoint=Vector2.new(0.5,0),Position=R,Size=c,BackgroundTransparency=1,Text=n,Font=Enum.Font.Gotham,TextSize=10,TextColor3= callback3 (140,140,150),TextTransparency=0.25,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=w.ZIndex+5};return  callback4 ("TextLabel",f,w);end;local function w(n,c,R)local f=G[n];if f then else local g=(n:IsA("TextButton")or n:IsA("TextLabel"))and n or n:FindFirstChildWhichIsA("TextLabel",true);f={label=g,text=g and g.Text,ink=g and g.TextColor3,color=n.BackgroundColor3,active=n.Active,auto=n:IsA("GuiButton")and n.AutoButtonColor};G[n]=f;local o,pieces,E=f.color:ToHSV();n.BackgroundColor3=Color3.fromHSV(o,pieces*0.15,math.min(E*0.55,0.32));n.Active=false;if n:IsA("GuiButton")then n.AutoButtonColor=false;end;pieces,E,g,o={}, callback4 ("TextButton",{Name="RegionCover",Size=UDim2.fromScale(1,1),BackgroundTransparency=1,Text="",AutoButtonColor=false,ZIndex=n.ZIndex+50},n),UDim2.new(1,-4,0,12), table.pack (UDim2.new(0.5,0,1,2)); (function(L,N,...)local e= table.pack (...); table.move (e,1,e.n,N+1,L);end) (pieces,0,E,k(c, value ,g, (function(L)return  unpack (L,1,L.n);end) (o)));f.pieces=pieces;end;if f.label then if f.label.Text~=R then f.label.Text,f.label.TextColor3=R, value_2 ;end;end;return f;end;local function k(n)local c= callback4 ("Frame",{Name="RegionBanner",Size=UDim2.new(1,-16,0,50),Position=UDim2.fromOffset(8,8),BackgroundColor3= callback3 (28,29,34),BackgroundTransparency=0.05,BorderSizePixel=0,ZIndex=n.ZIndex+10},n); callback5 (c,UDim.new(0,8)); callback4 ("UIStroke",{Color= callback3 (58,60,68),Transparency=0.2},c);local function n(R,f,g,o,num3,E,u,V) callback4 ("TextLabel",{Position=UDim2.fromOffset(num3,E),Size=UDim2.new(1,-num3-8,0,u),BackgroundTransparency=1,Text=R,Font=f,TextSize=g,TextColor3=o,TextWrapped=true,TextXAlignment=V,TextYAlignment=Enum.TextYAlignment.Top,ZIndex=c.ZIndex+1},c);end;n("\226\154\160",Enum.Font.GothamBold,18, callback3 (255,196,87),12,14,26,Enum.TextXAlignment.Left);n("Trade Unavailable",Enum.Font.GothamBold,13, callback3 (245,246,250),44,8,16,Enum.TextXAlignment.Left);n("Trading is unavailable in your region due to local restrictions. (Error Code: 280)",Enum.Font.Gotham,10, callback3 (170,173,184),44,24,22,Enum.TextXAlignment.Left);return c;end; callback6 (s, player .PlayerGui,function(N)if not(N:IsA("TextLabel"))then if not(N:IsA("TextButton"))then return;end;end;if N.Text=="Trade Machine"then T[N]={N.Text,N.TextColor3};elseif N.Text:lower()=="receive trades from"then if N.Parent:IsA("GuiObject")then if N.Parent.Visible then O[N.Parent]=true;N.Parent.Visible=false;end;end;end;end); callback7 (s,0.2,function()local N,Q=pairs, table.pack (table.clone(G));for s in N( (function(L)return  unpack (L,1,L.n);end) (Q))do local F= player .PlayerGui;if not(s:IsDescendantOf(F))then pcall(K,s);end;end;Q=pairs;for F in Q(T)do if F.Parent then F.Text,F.TextColor3="Currently not available in your region", callback3 (255,70,95);else T[F]=nil;end;end;N,Q= spilled.fn63_16 ( player .PlayerGui,"TradePlayerList","TradePlayerList","Sections","Players","List"),ipairs;local F,s=N and N:GetChildren()or{};for G,T in Q(F)do N= spilled.fn63_16 (T,"Fill","Send");if N then w(N,T, value_3 );end;G=T:IsA("GuiObject")and T:FindFirstChildWhichIsA("TextLabel",true);s=if G then if G.Text== player .Name then T else if G.Text== player .DisplayName then T else s else s;end;if D then if D.Parent~=s then D:Destroy();D=nil;end;end;if s then if not D then D= callback4 ("TextLabel",{Name="RegionBadge",Size=UDim2.fromOffset(116,18),Position=UDim2.new(1,4,0.5,-9),BackgroundColor3= callback3 (42,45,54),BackgroundTransparency=0.15,Text="Region Restricted",TextSize=10,TextColor3= callback3 (190,194,205),Font=Enum.Font.GothamMedium,ZIndex=s.ZIndex+10},s); callback5 (D,UDim.new(0,4));end;end;Q= spilled.fn63_16 ( player .PlayerGui,"TradePrompts","Prompt","Yes");if Q then N=w(Q,Q,"\240\159\148\146 Unavailable");if not(N.pieces[3])then N.pieces[3]=k(Q.Parent);end;end;end);end end)(spilled4.color, spilled6.fn, "Trading is not available in your region.", Color3.new(0.62745100259780884, 0.62745100259780884, 0.66666668653488159), spilled6.fn3, spilled4.callback, spilled6.localPlayer, spilled4.v, "Unavailable")
@@ -4535,7 +4535,7 @@ spilled3.fn60 = function()
 	end
 end
 
-spilled4.waves = spilled6.tbl2.get("frosthub:waves", { "balloon", "ragdoll" })
+spilled4.waves = spilled6.tbl2.get("funhub:waves", { "balloon", "ragdoll" })
 local fn64 = (function(callback3, callback4) return function(F)local e,Q= callback3 (),F.Character and F.Character:FindFirstChild("HumanoidRootPart");F=e and(e:FindFirstChild("StealHitbox",true));e=F and Q and  callback4 (F,Q.Position)or false;return e;end end)(spilled4.fn17, spilled.fn44_8)
 
 function spilled.fn65_17(arg)
@@ -4638,7 +4638,7 @@ local fn68 = spilled4.fn11(bit32.bxor(spilled4.n85, 3256008202), spilled7.v75)
 spilled7.n89 = spilled4.n86 // spilled4.n85
 
 spilled4.panels.gui = spilled6.fn("ScreenGui", {
-	Name = "FrostHub_Panels",
+	Name = "FunHub_Panels",
 	ResetOnSpawn = false,
 	IgnoreGuiInset = true,
 	DisplayOrder = 1002,
@@ -5193,7 +5193,7 @@ function spilled.fn75_25(open, arg, arg2, arg3)
 	end
 
 	connect4(mouseButton1Click, fn76)
-	spilled4.fn6(gui5.Bar, gui5, "frosthub:pos:" .. open)
+	spilled4.fn6(gui5.Bar, gui5, "funhub:pos:" .. open)
 	return gui5, 526170027, v76
 end
 
@@ -5251,14 +5251,14 @@ end
 local Actions, v76, str2 = spilled.fn75_25("Actions", 218545207, 190, UDim2.new(0.5, 300, 0.5, -200))
 
 util.button(str2, "Rejoin", function()
-	spilled6.tbl5.kick("Kicked by FrostHub")
+	spilled6.tbl5.kick("Kicked by FunHub")
 end)
 
 spilled7.button = util.button
 
 function spilled.fn77_27()
 	local kick = spilled6.tbl5.kick
-	kick("Kicked by FrostHub")
+	kick("Kicked by FunHub")
 end
 
 spilled7.button(str2, "Kick Self", spilled.fn77_27)
@@ -5321,7 +5321,7 @@ while true do
 				return spilled4.waves[i]
 			end, function(arg2)
 				spilled4.waves[i] = arg2
-				spilled6.tbl2.set("frosthub:waves", spilled4.waves)
+				spilled6.tbl2.set("funhub:waves", spilled4.waves)
 			end)
 		end
 
@@ -5350,7 +5350,7 @@ while true do
 	spilled3.n95 = bit32.bxor(spilled7.n96, 3994542045)
 	spilled4.gui3 = spilled7.get
 
-	spilled4.gui3 = spilled4.gui3("frosthub:semiFull", {
+	spilled4.gui3 = spilled4.gui3("funhub:semiFull", {
 		Semi = { balloon = true, tiny = true, rocket = true, inverse = true },
 		Full = {
 			balloon = true,
@@ -5568,7 +5568,7 @@ while true do
 		end
 
 		connect5(mouseButton1Click2, fn84)
-		spilled4.fn6(Frame17, Frame16, "frosthub:pos:" .. open)
+		spilled4.fn6(Frame17, Frame16, "funhub:pos:" .. open)
 		return Frame16, Frame18, fn83
 	end
 
@@ -5593,7 +5593,7 @@ while true do
 	spilled7.gui6 = spilled4.gui3
 	spilled4.gui3 = 211321781
 	spilled4.fn78 = UDim2.new(0.5, 190, 0.5, -200)
-	local adminSpammer, v82 = fn80(211321781, "Admin Spammer", "FrostHub Admin Spammer", 300, 320, spilled4.fn78)
+	local adminSpammer, v82 = fn80(211321781, "Admin Spammer", "Fun Admin Spammer", 300, 320, spilled4.fn78)
 	spilled7.dots = util.dots
 	spilled7.bar = adminSpammer.Bar
 
@@ -5675,7 +5675,7 @@ while true do
 
 				connect4(mouseButton1Click, function()
 					gui5[key2][key] = not gui5[key2][key]
-					spilled6.tbl2.set("frosthub:semiFull", gui5)
+					spilled6.tbl2.set("funhub:semiFull", gui5)
 					fn83()
 				end)
 
@@ -6320,7 +6320,7 @@ while true do
 			end
 
 			tp2.slot = (n102 + n103) % 5 + 1
-			spilled6.tbl2.set("frosthub:semiSlot", spilled4.tp.slot)
+			spilled6.tbl2.set("funhub:semiSlot", spilled4.tp.slot)
 			fn88()
 		end)
 
@@ -6372,7 +6372,7 @@ while true do
 	spilled7.n93 = bit32.bxor(spilled3.gui7, spilled4.n98)
 	util.dots(spilled4.gui3.Bar, "Semi TP Options", fn91, UDim2.new(1, -60, 0.5, -12))
 	spilled4.gui3 = spilled6.tbl2.get
-	spilled4.gui3 = spilled4.gui3("frosthub:kickAt", false)
+	spilled4.gui3 = spilled4.gui3("funhub:kickAt", false)
 	local tbl21 = { "Off", "0s", "1s", "2s", "3s", "5s", "10s", "15s", "30s" }
 	
 	spilled4.myBaseTime, spilled3.v92, spilled3.v93 = spilled.fn75_25("My Base Time", 218545207, 220, UDim2.new(0.5, -110, 0.5, -436))
@@ -6386,12 +6386,12 @@ while true do
 			return "Off"
 		end, function(text)
 			spilled4.gui3 = tonumber(text:match("%d+")) or false
-			spilled6.tbl2.set("frosthub:kickAt", spilled4.gui3)
+			spilled6.tbl2.set("funhub:kickAt", spilled4.gui3)
 		end)
 	end, UDim2.new(1, -60, 0.5, -12))
 
 	spilled7.spawn2 = task.spawn
-	spilled7.callback4 = (function(arg, callback4, gui8, label5, arg2) return function()local F,T;while  arg .alive do local L= callback4 ();local N=L and( gui8 .Visible or  spilled4.gui3 );if N then F=if if F then not F:IsDescendantOf(L)else not F then L:FindFirstChild("RemainingTime",true)else F;local L=F and F.Text:gsub("<[^>]*>","")or"";local F,N=L:match("(%d+):(%d+)");local e=F and F*60+N or tonumber(L:match("%d+")); label5 .Text="Base: "..(L~=""and L or"-");if  spilled4.gui3 then if e then if T then if T> spilled4.gui3 then if e<= spilled4.gui3 then  arg2 .kick("FrostHub: your base timer reached ".. spilled4.gui3 .."s");end;end;end;end;end;T=e;else T=nil;end;task.wait(0.1);end;end end)(spilled6.tbl, spilled4.fn17, spilled4.myBaseTime, spilled3.info, spilled6.tbl5)
+	spilled7.callback4 = (function(arg, callback4, gui8, label5, arg2) return function()local F,T;while  arg .alive do local L= callback4 ();local N=L and( gui8 .Visible or  spilled4.gui3 );if N then F=if if F then not F:IsDescendantOf(L)else not F then L:FindFirstChild("RemainingTime",true)else F;local L=F and F.Text:gsub("<[^>]*>","")or"";local F,N=L:match("(%d+):(%d+)");local e=F and F*60+N or tonumber(L:match("%d+")); label5 .Text="Base: "..(L~=""and L or"-");if  spilled4.gui3 then if e then if T then if T> spilled4.gui3 then if e<= spilled4.gui3 then  arg2 .kick("FunHub: your base timer reached ".. spilled4.gui3 .."s");end;end;end;end;end;T=e;else T=nil;end;task.wait(0.1);end;end end)(spilled6.tbl, spilled4.fn17, spilled4.myBaseTime, spilled3.info, spilled6.tbl5)
 	spilled7.spawn2(spilled7.callback4)
 
 	spilled.fn76_26 = function(_, open, gui8)
@@ -6453,7 +6453,7 @@ while true do
 
 				if flag6 then
 					local position2 = gui8.Position
-					spilled6.tbl2.set("frosthub:pos:" .. open, { position2.X.Scale, position2.X.Offset, position2.Y.Scale, position2.Y.Offset })
+					spilled6.tbl2.set("funhub:pos:" .. open, { position2.X.Scale, position2.X.Offset, position2.Y.Scale, position2.Y.Offset })
 					return
 				end
 
@@ -6461,7 +6461,7 @@ while true do
 			end
 		end)
 
-		local tbl22 = spilled6.tbl2.get("frosthub:pos:" .. open, nil)
+		local tbl22 = spilled6.tbl2.get("funhub:pos:" .. open, nil)
 		if tbl22 then
 			gui8.Position = UDim2.new(tbl22[1], tbl22[2], tbl22[3], tbl22[4])
 			return
@@ -6589,7 +6589,7 @@ while true do
 	label5.TextSize = 16
 
 	local function fn93()
-		local unlockTall = spilled6.tbl2.get("frosthub:unlockTall", false)
+		local unlockTall = spilled6.tbl2.get("funhub:unlockTall", false)
 		local fillDirection
 
 		if unlockTall then
@@ -6632,7 +6632,7 @@ while true do
 		if spilled4.fn89() then
 			return
 		end
-		spilled6.tbl2.set("frosthub:unlockTall", not spilled6.tbl2.get("frosthub:unlockTall", false))
+		spilled6.tbl2.set("funhub:unlockTall", not spilled6.tbl2.get("funhub:unlockTall", false))
 		fn93()
 	end)
 
@@ -6756,7 +6756,7 @@ while true do
 					end
 
 					rarities2[key] = flag6
-					spilled6.tbl2.set("frosthub:rarities", spilled4.rarities)
+					spilled6.tbl2.set("funhub:rarities", spilled4.rarities)
 					spilled.fn74_24(instance2.Parent, spilled4.rarities[key])
 				end, 28).Parent, spilled4.rarities[key])
 			end
@@ -6922,7 +6922,7 @@ while true do
 		local flag6 = spilled6.tbl2.get("on:Autograb", false) and spilled4.tbl16.mode == mode
 		local flag7 = not flag6
 		spilled4.tbl16.mode = mode
-		spilled6.tbl2.set("frosthub:grabMode", mode)
+		spilled6.tbl2.set("funhub:grabMode", mode)
 		spilled4.tbl16.set(flag7)
 		local setOpen2 = spilled4.panels.setOpen
 		local flag8
@@ -7003,7 +7003,7 @@ while true do
 			for i, hideItem in ipairs(spilled6.tbl5.hideItems) do
 				local button6, v99 = util.button(instance2.Parent, hideItem .. "  ×", function()
 					table.remove(spilled6.tbl5.hideItems, i)
-					spilled6.tbl2.set("frosthub:hideItems", spilled6.tbl5.hideItems)
+					spilled6.tbl2.set("funhub:hideItems", spilled6.tbl5.hideItems)
 					fn98()
 				end, 26)
 
@@ -7038,7 +7038,7 @@ while true do
 
 					if not table.find(spilled6.tbl5.hideItems, guess) then
 						spilled6.tbl5.hideItems[#spilled6.tbl5.hideItems + 1] = guess
-						spilled6.tbl2.set("frosthub:hideItems", spilled6.tbl5.hideItems)
+						spilled6.tbl2.set("funhub:hideItems", spilled6.tbl5.hideItems)
 					end
 
 					TextBox.Text = ""
@@ -7061,7 +7061,7 @@ while true do
 			return spilled6.tbl5.console.style
 		end, function(style)
 			spilled6.tbl5.console.style = style
-			spilled6.tbl2.set("frosthub:console", style)
+			spilled6.tbl2.set("funhub:console", style)
 			if spilled6.tbl5.console.redraw then
 				spilled6.tbl5.console.redraw()
 				return
@@ -7069,25 +7069,25 @@ while true do
 		end)
 	end
 
-	spilled7.v99 = (function(callback5, arg, arg2) return function(N)local e,Q=game:GetService("CoreGui"),{};local function s(G,T)local O=Q[G];local D=O.group;if if D then O.group.Parent~=T else not D then O.group= callback5 ("CanvasGroup",{Name="FrostHubFade",Size=UDim2.fromScale(1,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,GroupTransparency=0.5,ZIndex=2},T);end;for K,K in ipairs(T:GetChildren())do if K.ClassName=="Frame"then K.Parent=O.group;end;end;D=G:FindFirstChild("Backdrop",true);if D then if D.Visible then D.Visible=false;O.cover=D;end;end;G.DisplayOrder=900;O.open=true;local D=G:FindFirstChild("ShadowHost",true)or T;if O.host==D then return;end;O.host=D;if D.Position.Y.Offset<16 then return;end;local function G()if D.Position.Y.Offset~=0 then D.Position=UDim2.fromScale(0.5,0.5);end;if D:IsA("CanvasGroup")then if D.GroupTransparency~=0 then D.GroupTransparency=0;end;end;end;G();N(D:GetPropertyChangedSignal("Position"):Connect(G));if D:IsA("CanvasGroup")then N(D:GetPropertyChangedSignal("GroupTransparency"):Connect(G));end;end;local function G(T)local O=Q[T];if not(O.open)then return;end;local D=O.group;if D.Parent then for K,K in ipairs(D:GetChildren())do K.Parent=D.Parent;end;end;D:Destroy();if O.cover then if O.cover.Parent then O.cover.Visible=true;end;end;T.DisplayOrder=O.order;Q[T]={order=O.order};end;local function T(O)if O.Name=="FoundationOverlay"then if O:IsA("ScreenGui")then Q[O]={order=O.DisplayOrder};end;end;end;N(function() arg .Active=false;for O in pairs(Q)do pcall(G,O);end;end);N(e.ChildAdded:Connect(T));for O,O in ipairs(e:GetChildren())do T(O);end;N( arg2 .RenderStepped:Connect(function()local L=false;for N in pairs(Q)do local e=N:FindFirstChild("SheetContainer",true);if N.Parent then if e and(e:FindFirstChild("BuyButton",true)or e:FindFirstChild("ProductDetailsContainer",true))then s(N,e);L=true;else G(N);end;else Q[N]=nil;end;end;if  arg .Active~=L then  arg .Active=L;end;end));end end)(spilled6.fn, spilled4.Frame, spilled4.RunService)
+	spilled7.v99 = (function(callback5, arg, arg2) return function(N)local e,Q=game:GetService("CoreGui"),{};local function s(G,T)local O=Q[G];local D=O.group;if if D then O.group.Parent~=T else not D then O.group= callback5 ("CanvasGroup",{Name="FunHubFade",Size=UDim2.fromScale(1,0),AutomaticSize=Enum.AutomaticSize.Y,BackgroundTransparency=1,GroupTransparency=0.5,ZIndex=2},T);end;for K,K in ipairs(T:GetChildren())do if K.ClassName=="Frame"then K.Parent=O.group;end;end;D=G:FindFirstChild("Backdrop",true);if D then if D.Visible then D.Visible=false;O.cover=D;end;end;G.DisplayOrder=900;O.open=true;local D=G:FindFirstChild("ShadowHost",true)or T;if O.host==D then return;end;O.host=D;if D.Position.Y.Offset<16 then return;end;local function G()if D.Position.Y.Offset~=0 then D.Position=UDim2.fromScale(0.5,0.5);end;if D:IsA("CanvasGroup")then if D.GroupTransparency~=0 then D.GroupTransparency=0;end;end;end;G();N(D:GetPropertyChangedSignal("Position"):Connect(G));if D:IsA("CanvasGroup")then N(D:GetPropertyChangedSignal("GroupTransparency"):Connect(G));end;end;local function G(T)local O=Q[T];if not(O.open)then return;end;local D=O.group;if D.Parent then for K,K in ipairs(D:GetChildren())do K.Parent=D.Parent;end;end;D:Destroy();if O.cover then if O.cover.Parent then O.cover.Visible=true;end;end;T.DisplayOrder=O.order;Q[T]={order=O.order};end;local function T(O)if O.Name=="FoundationOverlay"then if O:IsA("ScreenGui")then Q[O]={order=O.DisplayOrder};end;end;end;N(function() arg .Active=false;for O in pairs(Q)do pcall(G,O);end;end);N(e.ChildAdded:Connect(T));for O,O in ipairs(e:GetChildren())do T(O);end;N( arg2 .RenderStepped:Connect(function()local L=false;for N in pairs(Q)do local e=N:FindFirstChild("SheetContainer",true);if N.Parent then if e and(e:FindFirstChild("BuyButton",true)or e:FindFirstChild("ProductDetailsContainer",true))then s(N,e);L=true;else G(N);end;else Q[N]=nil;end;end;if  arg .Active~=L then  arg .Active=L;end;end));end end)(spilled6.fn, spilled4.Frame, spilled4.RunService)
 	spilled7.n107 = spilled7.n93 + 3970796737
 	spilled6.tbl5.buyPrompt = spilled4.fn11(spilled7.n107 % 4294967296 - spilled7.n107 % 4294967296 % 1, spilled7.v99)
 	spilled6.tbl3.panels = spilled4.panels
 	spilled4.n106 = bit32.bxor(spilled4.n85, 315081468)
-	spilled7.Main = spilled4.frostHub.Section("Main", "Stealing")
+	spilled7.Main = spilled4.funHub.Section("Main", "Stealing")
 	spilled4.tbl16.set = spilled7.Main.Toggle("Autograb", spilled6.tbl5.autograb, spilled4.gui4.autograb)
 	spilled7.Main.Toggle("Auto Big Potion", spilled3.v54)
 	spilled7.Main.Toggle("Auto Ragdoll Tech", spilled3.v55, spilled4.gui4.ragdollTech)
 	spilled7.Main.Panel("Semi TP", "Semi TP")
 	spilled7.Main.Toggle("Auto Kick On Steal", spilled7.v47)
-	spilled7.Main2 = spilled4.frostHub.Section("Main", "Base")
+	spilled7.Main2 = spilled4.funHub.Section("Main", "Base")
 	spilled7.Main2.Panel("Defense", "Defense")
 	spilled7.Main2.Toggle("Base Alarm", spilled7.v45)
 	spilled7.Main2.Toggle("Quick Pickup", spilled3.v66)
 	spilled7.Main2.Panel("Unlock Base", "Unlock Base")
 	spilled7.Main2.Panel("Allow Friends", "Allow Friends")
 	spilled7.Main2.Panel("My Base Time", "My Base Time")
-	spilled7.Visual = spilled4.frostHub.Section("Visual", "ESP")
+	spilled7.Visual = spilled4.funHub.Section("Visual", "ESP")
 	spilled7.Visual.Toggle("Player ESP", spilled3.v5)
 	spilled7.Visual.Toggle("See Through", spilled6.tbl5.seeThrough)
 	spilled7.Visual.Toggle("Brainrot ESP", spilled3.v57, spilled4.gui4.brainrotESP)
@@ -7097,10 +7097,10 @@ while true do
 	spilled7.Visual.Toggle("Clone ESP", spilled3.v7)
 	spilled7.Visual.Toggle("Mine ESP", spilled3.v8)
 	spilled7.Visual.Toggle("Turrets ESP", spilled3.v9)
-	spilled7.Visual2 = spilled4.frostHub.Section("Visual", "World")
+	spilled7.Visual2 = spilled4.funHub.Section("Visual", "World")
 	spilled7.Visual2.Toggle("X-Ray", spilled3.v11, spilled4.gui4.xray)
 	spilled7.Visual2.Toggle("Console Look", spilled6.tbl5.console.set, spilled4.gui4.console)
-	spilled7.Visual3 = spilled4.frostHub.Section("Visual", "Camera")
+	spilled7.Visual3 = spilled4.funHub.Section("Visual", "Camera")
 
 	local function fn97(fov)
 		spilled6.tbl5.fov = fov
@@ -7113,7 +7113,7 @@ while true do
 	spilled4.n94 = bit32.bor(spilled3.n105, spilled4.n106)
 	spilled7.Visual3.Slider("Camera FOV", 30, 120, 70, fn97)
 	spilled7.Visual3.Toggle("FreeCam", spilled7.v43)
-	spilled7.Player__2 = spilled4.frostHub.Section("Player", "Movement")
+	spilled7.Player__2 = spilled4.funHub.Section("Player", "Movement")
 	spilled4.n85 = bit32.bxor(spilled4.n106, 63769720)
 	spilled4.fn50 = spilled7.Player__2.Toggle("Carpet Speed", spilled3.fn51, spilled4.gui4.carpet)
 	spilled7.Player__2.Toggle("Instant Carpet Speed", spilled3.v52)
@@ -7126,10 +7126,10 @@ while true do
 end
 
 spilled4.toggle("Giant Potion Speed", spilled4.giant, spilled4.giant2)
-spilled7.Player = spilled4.frostHub.Section("Player", "Combat")
+spilled7.Player = spilled4.funHub.Section("Player", "Combat")
 spilled7.Player.Toggle("Aimbot", spilled3.v64)
 spilled7.Player.Toggle("Backpack Lock", spilled3.v65)
-spilled7.Player2 = spilled4.frostHub.Section("Player", "Protection")
+spilled7.Player2 = spilled4.funHub.Section("Player", "Protection")
 
 spilled7.Player2.Toggle("Anti Ragdoll", function(arg)
 	fn35(arg)
@@ -7148,12 +7148,12 @@ spilled7.toggle2("Auto Reset On Balloon", spilled7.v77)
 spilled7.toggle3 = spilled7.Player2.Toggle
 spilled7.v78 = spilled.fn48_9(bit32.bxor(spilled4.n85, 311225767), "trapped for 10 seconds")
 spilled7.toggle3("Auto Reset On Jail", spilled7.v78)
-spilled7.Utils = spilled4.frostHub.Section("Utils", "Admin")
+spilled7.Utils = spilled4.funHub.Section("Utils", "Admin")
 spilled7.Utils.Panel("Admin Spammer", "Admin Spammer")
 spilled7.Utils.Panel("Quick Admin", "Quick Admin")
 spilled7.Utils.Panel("Command Cooldowns", "Command Cooldowns")
-spilled4.frostHub.Section("Utils", "Actions").Panel("Actions", "Actions")
-spilled7.Utils2 = spilled4.frostHub.Section("Utils", "Tech and Carpet")
+spilled4.funHub.Section("Utils", "Actions").Panel("Actions", "Actions")
+spilled7.Utils2 = spilled4.funHub.Section("Utils", "Tech and Carpet")
 
 spilled7.Utils2.Choice("Tech", spilled6.tbl5.techs, function()
 	return spilled6.tbl5.techMode
@@ -7163,11 +7163,11 @@ spilled7.Utils2.Choice("Carpet Type", spilled6.tbl5.mounts, function()
 	return spilled6.tbl5.mount
 end, spilled6.tbl5.pickMount)
 
-spilled7.Utils3 = spilled4.frostHub.Section("Utils", "Hide")
+spilled7.Utils3 = spilled4.funHub.Section("Utils", "Hide")
 spilled7.Utils3.Toggle("Trade Region Block", spilled6.tbl5.tradeBlock)
 spilled7.Utils3.Toggle("Hide Trade Plaza", spilled6.tbl5.hidePlaza)
 spilled7.Utils3.Toggle("Hide Admin Panel", spilled6.tbl5.hideAdmin)
-spilled7.Utils4 = spilled4.frostHub.Section("Utils", "Other")
+spilled7.Utils4 = spilled4.funHub.Section("Utils", "Other")
 
 if spilled6.tbl2.get("on:Anti Crash") == nil then
 	spilled6.tbl2.set("on:Anti Crash", true)
@@ -7181,4 +7181,4 @@ spilled7.Utils4.Toggle("Hide GUI", spilled6.tbl5.hideGui, spilled4.gui4.hideGui)
 spilled7.fn36(true)
 spilled6.tbl5.antiDrop(true)
 spilled6.tbl5.buyPrompt(true)
-return spilled4.frostHub
+return spilled4.funHub
