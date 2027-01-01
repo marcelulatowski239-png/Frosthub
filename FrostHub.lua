@@ -7183,7 +7183,7 @@ spilled6.tbl5.antiDrop(true)
 spilled6.tbl5.buyPrompt(true)
 return spilled4.frostHub
 
--- ===== FAST AUTO GRAB — samodzielny, z opcjonalnym toggle w GUI FrostHub =====
+-- ===== FAST AUTO GRAB — samodzielny, bez odwołań do spilled =====
 task.spawn(function()
     local Players = game:GetService("Players")
     local LP = Players.LocalPlayer
@@ -7320,7 +7320,6 @@ task.spawn(function()
         end
     end)
 
-    -- toggle w GUI FrostHuba (po 0.5s żeby list2[1] już istniał)
     task.delay(0.5, function()
         local injected = false
         pcall(function()
@@ -7344,7 +7343,7 @@ task.spawn(function()
             end
         end)
         if not injected then
-            print("[FastGrab] GUI hook failed — używam klawisza G")
+            print("[FastGrab] GUI hook failed — klawisz G")
         end
     end)
 
